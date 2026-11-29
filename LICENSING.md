@@ -1,17 +1,19 @@
 # Licensing Map — MessageBridge Kit
 
-**Status:** Root `LICENSE` is intentionally omitted pending legal review of `packages/provider-baileys` distribution and `apps/console` optional `LGPL-3.0-or-later` Sharp binaries.  
-See [docs/LICENSING-DECISION.md](docs/LICENSING-DECISION.md) and [legal/SBOM-LICENSE-AUDIT.md](legal/SBOM-LICENSE-AUDIT.md).
+**Core Repository License:** `0BSD` (BSD Zero-Clause License) — see [LICENSE](LICENSE).  
+**Scope:** Applies **only** to original first-party MessageBridge Kit code, specifications, assets, and documentation in this repository. It does **not** relicense third-party dependencies or the separate `messagebridge-baileys-adapter` repository.
 
-## Per-Component Licensing Map
+## Per-Component Licence Scope
 
-| Component / Directory | Target License | Current Status | Key Dependencies & Constraints |
+| Component / Directory | Licence | Status | Third-Party Notes |
 | --- | --- | --- | --- |
-| `packages/contracts` | `0BSD` (no attribution condition) | Ready for legal sign-off | `zod` (`MIT`) |
-| `packages/sdk-js` | `0BSD` | Ready for legal sign-off | `@messagebridge/contracts` |
-| `packages/react` | `0BSD` | Ready for legal sign-off | `socket.io-client` (`MIT`), `react` (`MIT`) |
-| `packages/provider-meta` | `0BSD` | Ready for legal sign-off | `@messagebridge/contracts` (planned stub) |
-| `apps/gateway` | `0BSD` | **Decoupled from Baileys/GPL** | Communicates with `provider-baileys` over `/adapter/v1` HTTP/RPC only; zero GPL dependencies |
-| `apps/console` | `0BSD` (original code) | Pending LGPL container notice review | `next` (`MIT`), optional `sharp` / `@img/sharp-*` (`LGPL-3.0-or-later`) |
-| `packages/provider-baileys` | **Licence pending legal review** | **Isolated HTTP/RPC Sidecar (`GPL-3.0` transitive)** | `@whiskeysockets/baileys@6.7.24` (`MIT`) → `libsignal@6.0.0` (`GPL-3.0`) |
-| `assets/brand`, `openapi/`, `docs/` | `0BSD` | Ready for legal sign-off | Original project assets & specs |
+| `packages/contracts` | `0BSD` | Verified & Active | `zod` (`MIT`) |
+| `packages/sdk-js` | `0BSD` | Verified & Active | `@messagebridge/contracts` (`0BSD`) |
+| `packages/react` | `0BSD` | Verified & Active | `socket.io-client` (`MIT`), `react` (`MIT`) |
+| `packages/provider-meta` | `0BSD` | Verified & Active | `@messagebridge/contracts` (`0BSD`) |
+| `apps/gateway` | `0BSD` | Verified & Active | Zero GPL dependencies; communicates with Baileys sidecar over `/adapter/v1` HTTP/RPC |
+| `apps/console` | `0BSD` | Verified & Active | `next` (`MIT`); optional `@img/sharp-*` (`LGPL-3.0-or-later`) |
+| `openapi/`, `docs/`, `assets/`, `examples/` | `0BSD` | Verified & Active | Original project files |
+| `messagebridge-baileys-adapter` *(separate repo)* | **Pending Legal Review** | **Isolated Out-of-Repo** | `@whiskeysockets/baileys@6.7.24` (`MIT`) → `libsignal@6.0.0` (`GPL-3.0`) |
+
+> **Copyright Note:** `0BSD` grants permission to use, copy, modify, and distribute original MessageBridge Kit code for any purpose without mandatory attribution. It does **not** claim that copyright ownership is relinquished. Unresolved questions regarding `GPL-3.0` HTTP/RPC process separation for the external Baileys adapter remain flagged for qualified legal review in [docs/LICENSING-DECISION.md](docs/LICENSING-DECISION.md).

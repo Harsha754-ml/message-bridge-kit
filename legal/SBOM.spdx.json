@@ -16,8 +16,8 @@
       "SPDXID": "SPDXRef-d9266f751b16",
       "versionInfo": "0.1.0",
       "downloadLocation": "NOASSERTION",
-      "licenseDeclared": "NOASSERTION",
-      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "0BSD",
+      "licenseConcluded": "0BSD",
       "copyrightText": "NOASSERTION"
     },
     {
@@ -25,8 +25,8 @@
       "SPDXID": "SPDXRef-c8b1955ef705",
       "versionInfo": "0.1.0",
       "downloadLocation": "NOASSERTION",
-      "licenseDeclared": "NOASSERTION",
-      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "0BSD",
+      "licenseConcluded": "0BSD",
       "copyrightText": "NOASSERTION"
     },
     {
@@ -34,42 +34,6 @@
       "SPDXID": "SPDXRef-35138981df2c",
       "versionInfo": "5.3.0",
       "downloadLocation": "https://registry.npmjs.org/@alloc/quick-lru/-/quick-lru-5.3.0.tgz",
-      "licenseDeclared": "MIT",
-      "licenseConcluded": "MIT",
-      "copyrightText": "NOASSERTION"
-    },
-    {
-      "name": "@borewit/text-codec",
-      "SPDXID": "SPDXRef-4fad36b0ef1e",
-      "versionInfo": "0.2.3",
-      "downloadLocation": "https://registry.npmjs.org/@borewit/text-codec/-/text-codec-0.2.3.tgz",
-      "licenseDeclared": "MIT",
-      "licenseConcluded": "MIT",
-      "copyrightText": "NOASSERTION"
-    },
-    {
-      "name": "@cacheable/memory",
-      "SPDXID": "SPDXRef-011d3219d3fd",
-      "versionInfo": "2.2.0",
-      "downloadLocation": "https://registry.npmjs.org/@cacheable/memory/-/memory-2.2.0.tgz",
-      "licenseDeclared": "MIT",
-      "licenseConcluded": "MIT",
-      "copyrightText": "NOASSERTION"
-    },
-    {
-      "name": "@cacheable/node-cache",
-      "SPDXID": "SPDXRef-f2827d4c626d",
-      "versionInfo": "1.7.6",
-      "downloadLocation": "https://registry.npmjs.org/@cacheable/node-cache/-/node-cache-1.7.6.tgz",
-      "licenseDeclared": "MIT",
-      "licenseConcluded": "MIT",
-      "copyrightText": "NOASSERTION"
-    },
-    {
-      "name": "@cacheable/utils",
-      "SPDXID": "SPDXRef-da9af60d20db",
-      "versionInfo": "2.5.0",
-      "downloadLocation": "https://registry.npmjs.org/@cacheable/utils/-/utils-2.5.0.tgz",
       "licenseDeclared": "MIT",
       "licenseConcluded": "MIT",
       "copyrightText": "NOASSERTION"
@@ -534,24 +498,6 @@
       "copyrightText": "NOASSERTION"
     },
     {
-      "name": "@hapi/boom",
-      "SPDXID": "SPDXRef-276354d0f73e",
-      "versionInfo": "9.1.4",
-      "downloadLocation": "https://registry.npmjs.org/@hapi/boom/-/boom-9.1.4.tgz",
-      "licenseDeclared": "BSD-3-Clause",
-      "licenseConcluded": "BSD-3-Clause",
-      "copyrightText": "NOASSERTION"
-    },
-    {
-      "name": "@hapi/hoek",
-      "SPDXID": "SPDXRef-e1a36645c84d",
-      "versionInfo": "9.3.0",
-      "downloadLocation": "https://registry.npmjs.org/@hapi/hoek/-/hoek-9.3.0.tgz",
-      "licenseDeclared": "BSD-3-Clause",
-      "licenseConcluded": "BSD-3-Clause",
-      "copyrightText": "NOASSERTION"
-    },
-    {
       "name": "@humanfs/core",
       "SPDXID": "SPDXRef-e4817778b100",
       "versionInfo": "0.19.2",
@@ -894,24 +840,6 @@
       "copyrightText": "NOASSERTION"
     },
     {
-      "name": "@keyv/bigmap",
-      "SPDXID": "SPDXRef-c5f76b184143",
-      "versionInfo": "1.3.1",
-      "downloadLocation": "https://registry.npmjs.org/@keyv/bigmap/-/bigmap-1.3.1.tgz",
-      "licenseDeclared": "MIT",
-      "licenseConcluded": "MIT",
-      "copyrightText": "NOASSERTION"
-    },
-    {
-      "name": "@keyv/serialize",
-      "SPDXID": "SPDXRef-8d5ba0807237",
-      "versionInfo": "1.1.1",
-      "downloadLocation": "https://registry.npmjs.org/@keyv/serialize/-/serialize-1.1.1.tgz",
-      "licenseDeclared": "MIT",
-      "licenseConcluded": "MIT",
-      "copyrightText": "NOASSERTION"
-    },
-    {
       "name": "@lukeed/ms",
       "SPDXID": "SPDXRef-dc84a5a542ae",
       "versionInfo": "2.0.2",
@@ -943,15 +871,6 @@
       "SPDXID": "SPDXRef-178ad7698cca",
       "versionInfo": "0.0.0",
       "downloadLocation": "apps/gateway",
-      "licenseDeclared": "NOASSERTION",
-      "licenseConcluded": "NOASSERTION",
-      "copyrightText": "NOASSERTION"
-    },
-    {
-      "name": "@messagebridge/provider-baileys",
-      "SPDXID": "SPDXRef-7e14ff1e479e",
-      "versionInfo": "0.0.0",
-      "downloadLocation": "packages/provider-baileys",
       "licenseDeclared": "NOASSERTION",
       "licenseConcluded": "NOASSERTION",
       "copyrightText": "NOASSERTION"
@@ -1125,87 +1044,6 @@
       "downloadLocation": "https://registry.npmjs.org/@playwright/test/-/test-1.65.1.tgz",
       "licenseDeclared": "Apache-2.0",
       "licenseConcluded": "Apache-2.0",
-      "copyrightText": "NOASSERTION"
-    },
-    {
-      "name": "@protobufjs/aspromise",
-      "SPDXID": "SPDXRef-79badb91d6ea",
-      "versionInfo": "1.1.2",
-      "downloadLocation": "https://registry.npmjs.org/@protobufjs/aspromise/-/aspromise-1.1.2.tgz",
-      "licenseDeclared": "BSD-3-Clause",
-      "licenseConcluded": "BSD-3-Clause",
-      "copyrightText": "NOASSERTION"
-    },
-    {
-      "name": "@protobufjs/base64",
-      "SPDXID": "SPDXRef-1e57ec8af7db",
-      "versionInfo": "1.1.2",
-      "downloadLocation": "https://registry.npmjs.org/@protobufjs/base64/-/base64-1.1.2.tgz",
-      "licenseDeclared": "BSD-3-Clause",
-      "licenseConcluded": "BSD-3-Clause",
-      "copyrightText": "NOASSERTION"
-    },
-    {
-      "name": "@protobufjs/codegen",
-      "SPDXID": "SPDXRef-f75c50a1a55c",
-      "versionInfo": "2.0.5",
-      "downloadLocation": "https://registry.npmjs.org/@protobufjs/codegen/-/codegen-2.0.5.tgz",
-      "licenseDeclared": "BSD-3-Clause",
-      "licenseConcluded": "BSD-3-Clause",
-      "copyrightText": "NOASSERTION"
-    },
-    {
-      "name": "@protobufjs/eventemitter",
-      "SPDXID": "SPDXRef-3af0f70d3f06",
-      "versionInfo": "1.1.1",
-      "downloadLocation": "https://registry.npmjs.org/@protobufjs/eventemitter/-/eventemitter-1.1.1.tgz",
-      "licenseDeclared": "BSD-3-Clause",
-      "licenseConcluded": "BSD-3-Clause",
-      "copyrightText": "NOASSERTION"
-    },
-    {
-      "name": "@protobufjs/fetch",
-      "SPDXID": "SPDXRef-33054ba13bf4",
-      "versionInfo": "1.1.1",
-      "downloadLocation": "https://registry.npmjs.org/@protobufjs/fetch/-/fetch-1.1.1.tgz",
-      "licenseDeclared": "BSD-3-Clause",
-      "licenseConcluded": "BSD-3-Clause",
-      "copyrightText": "NOASSERTION"
-    },
-    {
-      "name": "@protobufjs/float",
-      "SPDXID": "SPDXRef-708a7226446f",
-      "versionInfo": "1.0.2",
-      "downloadLocation": "https://registry.npmjs.org/@protobufjs/float/-/float-1.0.2.tgz",
-      "licenseDeclared": "BSD-3-Clause",
-      "licenseConcluded": "BSD-3-Clause",
-      "copyrightText": "NOASSERTION"
-    },
-    {
-      "name": "@protobufjs/path",
-      "SPDXID": "SPDXRef-f507ec1420d5",
-      "versionInfo": "1.1.2",
-      "downloadLocation": "https://registry.npmjs.org/@protobufjs/path/-/path-1.1.2.tgz",
-      "licenseDeclared": "BSD-3-Clause",
-      "licenseConcluded": "BSD-3-Clause",
-      "copyrightText": "NOASSERTION"
-    },
-    {
-      "name": "@protobufjs/pool",
-      "SPDXID": "SPDXRef-e5892e920484",
-      "versionInfo": "1.1.0",
-      "downloadLocation": "https://registry.npmjs.org/@protobufjs/pool/-/pool-1.1.0.tgz",
-      "licenseDeclared": "BSD-3-Clause",
-      "licenseConcluded": "BSD-3-Clause",
-      "copyrightText": "NOASSERTION"
-    },
-    {
-      "name": "@protobufjs/utf8",
-      "SPDXID": "SPDXRef-66e582c74caf",
-      "versionInfo": "1.1.2",
-      "downloadLocation": "https://registry.npmjs.org/@protobufjs/utf8/-/utf8-1.1.2.tgz",
-      "licenseDeclared": "BSD-3-Clause",
-      "licenseConcluded": "BSD-3-Clause",
       "copyrightText": "NOASSERTION"
     },
     {
@@ -1447,24 +1285,6 @@
       "SPDXID": "SPDXRef-8ef8ef679f87",
       "versionInfo": "5.108.4",
       "downloadLocation": "https://registry.npmjs.org/@tanstack/react-query/-/react-query-5.108.4.tgz",
-      "licenseDeclared": "MIT",
-      "licenseConcluded": "MIT",
-      "copyrightText": "NOASSERTION"
-    },
-    {
-      "name": "@tokenizer/inflate",
-      "SPDXID": "SPDXRef-ace627339a8f",
-      "versionInfo": "0.4.1",
-      "downloadLocation": "https://registry.npmjs.org/@tokenizer/inflate/-/inflate-0.4.1.tgz",
-      "licenseDeclared": "MIT",
-      "licenseConcluded": "MIT",
-      "copyrightText": "NOASSERTION"
-    },
-    {
-      "name": "@tokenizer/token",
-      "SPDXID": "SPDXRef-f9ba8f9fba64",
-      "versionInfo": "0.3.0",
-      "downloadLocation": "https://registry.npmjs.org/@tokenizer/token/-/token-0.3.0.tgz",
       "licenseDeclared": "MIT",
       "licenseConcluded": "MIT",
       "copyrightText": "NOASSERTION"
@@ -1866,15 +1686,6 @@
       "copyrightText": "NOASSERTION"
     },
     {
-      "name": "@whiskeysockets/baileys",
-      "SPDXID": "SPDXRef-7ea6f7f21cfd",
-      "versionInfo": "6.7.24",
-      "downloadLocation": "https://registry.npmjs.org/@whiskeysockets/baileys/-/baileys-6.7.24.tgz",
-      "licenseDeclared": "MIT",
-      "licenseConcluded": "MIT",
-      "copyrightText": "NOASSERTION"
-    },
-    {
       "name": "abstract-logging",
       "SPDXID": "SPDXRef-c0eb9e600087",
       "versionInfo": "2.0.1",
@@ -1906,15 +1717,6 @@
       "SPDXID": "SPDXRef-9e9b3ed9a2df",
       "versionInfo": "5.3.2",
       "downloadLocation": "https://registry.npmjs.org/acorn-jsx/-/acorn-jsx-5.3.2.tgz",
-      "licenseDeclared": "MIT",
-      "licenseConcluded": "MIT",
-      "copyrightText": "NOASSERTION"
-    },
-    {
-      "name": "agent-base",
-      "SPDXID": "SPDXRef-4837e2f16a65",
-      "versionInfo": "6.0.2",
-      "downloadLocation": "https://registry.npmjs.org/agent-base/-/agent-base-6.0.2.tgz",
       "licenseDeclared": "MIT",
       "licenseConcluded": "MIT",
       "copyrightText": "NOASSERTION"
@@ -2091,24 +1893,6 @@
       "copyrightText": "NOASSERTION"
     },
     {
-      "name": "async-mutex",
-      "SPDXID": "SPDXRef-6e5adcc80481",
-      "versionInfo": "0.5.0",
-      "downloadLocation": "https://registry.npmjs.org/async-mutex/-/async-mutex-0.5.0.tgz",
-      "licenseDeclared": "MIT",
-      "licenseConcluded": "MIT",
-      "copyrightText": "NOASSERTION"
-    },
-    {
-      "name": "asynckit",
-      "SPDXID": "SPDXRef-85b8618056ea",
-      "versionInfo": "0.4.0",
-      "downloadLocation": "https://registry.npmjs.org/asynckit/-/asynckit-0.4.0.tgz",
-      "licenseDeclared": "MIT",
-      "licenseConcluded": "MIT",
-      "copyrightText": "NOASSERTION"
-    },
-    {
       "name": "atomic-sleep",
       "SPDXID": "SPDXRef-b0743ca4dce3",
       "versionInfo": "1.0.0",
@@ -2145,15 +1929,6 @@
       "copyrightText": "NOASSERTION"
     },
     {
-      "name": "axios",
-      "SPDXID": "SPDXRef-e3024863c6ab",
-      "versionInfo": "1.21.1",
-      "downloadLocation": "https://registry.npmjs.org/axios/-/axios-1.21.1.tgz",
-      "licenseDeclared": "MIT",
-      "licenseConcluded": "MIT",
-      "copyrightText": "NOASSERTION"
-    },
-    {
       "name": "axobject-query",
       "SPDXID": "SPDXRef-6c96dd3933f9",
       "versionInfo": "4.1.0",
@@ -2185,15 +1960,6 @@
       "SPDXID": "SPDXRef-982c2f5738a7",
       "versionInfo": "3.0.3",
       "downloadLocation": "https://registry.npmjs.org/braces/-/braces-3.0.3.tgz",
-      "licenseDeclared": "MIT",
-      "licenseConcluded": "MIT",
-      "copyrightText": "NOASSERTION"
-    },
-    {
-      "name": "cacheable",
-      "SPDXID": "SPDXRef-ae0ae55c34d4",
-      "versionInfo": "2.5.0",
-      "downloadLocation": "https://registry.npmjs.org/cacheable/-/cacheable-2.5.0.tgz",
       "licenseDeclared": "MIT",
       "licenseConcluded": "MIT",
       "copyrightText": "NOASSERTION"
@@ -2307,15 +2073,6 @@
       "copyrightText": "NOASSERTION"
     },
     {
-      "name": "combined-stream",
-      "SPDXID": "SPDXRef-ab7ec3030851",
-      "versionInfo": "1.0.8",
-      "downloadLocation": "https://registry.npmjs.org/combined-stream/-/combined-stream-1.0.8.tgz",
-      "licenseDeclared": "MIT",
-      "licenseConcluded": "MIT",
-      "copyrightText": "NOASSERTION"
-    },
-    {
       "name": "concat-map",
       "SPDXID": "SPDXRef-836fb7acf9ff",
       "versionInfo": "0.0.1",
@@ -2329,15 +2086,6 @@
       "SPDXID": "SPDXRef-7a06c0354861",
       "versionInfo": "9.2.5",
       "downloadLocation": "https://registry.npmjs.org/concurrently/-/concurrently-9.2.5.tgz",
-      "licenseDeclared": "MIT",
-      "licenseConcluded": "MIT",
-      "copyrightText": "NOASSERTION"
-    },
-    {
-      "name": "content-type",
-      "SPDXID": "SPDXRef-38f2d10c8574",
-      "versionInfo": "2.1.0",
-      "downloadLocation": "https://registry.npmjs.org/content-type/-/content-type-2.1.0.tgz",
       "licenseDeclared": "MIT",
       "licenseConcluded": "MIT",
       "copyrightText": "NOASSERTION"
@@ -2374,15 +2122,6 @@
       "SPDXID": "SPDXRef-b357da8dbb50",
       "versionInfo": "3.2.4",
       "downloadLocation": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
-      "licenseDeclared": "MIT",
-      "licenseConcluded": "MIT",
-      "copyrightText": "NOASSERTION"
-    },
-    {
-      "name": "curve25519-js",
-      "SPDXID": "SPDXRef-6b79da7531c0",
-      "versionInfo": "0.0.4",
-      "downloadLocation": "https://registry.npmjs.org/curve25519-js/-/curve25519-js-0.0.4.tgz",
       "licenseDeclared": "MIT",
       "licenseConcluded": "MIT",
       "copyrightText": "NOASSERTION"
@@ -2455,15 +2194,6 @@
       "SPDXID": "SPDXRef-d74296da4df2",
       "versionInfo": "1.2.1",
       "downloadLocation": "https://registry.npmjs.org/define-properties/-/define-properties-1.2.1.tgz",
-      "licenseDeclared": "MIT",
-      "licenseConcluded": "MIT",
-      "copyrightText": "NOASSERTION"
-    },
-    {
-      "name": "delayed-stream",
-      "SPDXID": "SPDXRef-342e80699160",
-      "versionInfo": "1.0.0",
-      "downloadLocation": "https://registry.npmjs.org/delayed-stream/-/delayed-stream-1.0.0.tgz",
       "licenseDeclared": "MIT",
       "licenseConcluded": "MIT",
       "copyrightText": "NOASSERTION"
@@ -3027,15 +2757,6 @@
       "copyrightText": "NOASSERTION"
     },
     {
-      "name": "file-type",
-      "SPDXID": "SPDXRef-4e1039e7e604",
-      "versionInfo": "21.3.4",
-      "downloadLocation": "https://registry.npmjs.org/file-type/-/file-type-21.3.4.tgz",
-      "licenseDeclared": "MIT",
-      "licenseConcluded": "MIT",
-      "copyrightText": "NOASSERTION"
-    },
-    {
       "name": "fill-range",
       "SPDXID": "SPDXRef-453be9649b7a",
       "versionInfo": "7.1.1",
@@ -3090,28 +2811,10 @@
       "copyrightText": "NOASSERTION"
     },
     {
-      "name": "follow-redirects",
-      "SPDXID": "SPDXRef-e80d4b0ace24",
-      "versionInfo": "1.16.3",
-      "downloadLocation": "https://registry.npmjs.org/follow-redirects/-/follow-redirects-1.16.3.tgz",
-      "licenseDeclared": "MIT",
-      "licenseConcluded": "MIT",
-      "copyrightText": "NOASSERTION"
-    },
-    {
       "name": "for-each",
       "SPDXID": "SPDXRef-b8bffec01ef2",
       "versionInfo": "0.3.5",
       "downloadLocation": "https://registry.npmjs.org/for-each/-/for-each-0.3.5.tgz",
-      "licenseDeclared": "MIT",
-      "licenseConcluded": "MIT",
-      "copyrightText": "NOASSERTION"
-    },
-    {
-      "name": "form-data",
-      "SPDXID": "SPDXRef-d53b1f63fefe",
-      "versionInfo": "4.0.6",
-      "downloadLocation": "https://registry.npmjs.org/form-data/-/form-data-4.0.6.tgz",
       "licenseDeclared": "MIT",
       "licenseConcluded": "MIT",
       "copyrightText": "NOASSERTION"
@@ -3306,48 +3009,12 @@
       "copyrightText": "NOASSERTION"
     },
     {
-      "name": "hashery",
-      "SPDXID": "SPDXRef-b64ed875977a",
-      "versionInfo": "1.5.1",
-      "downloadLocation": "https://registry.npmjs.org/hashery/-/hashery-1.5.1.tgz",
-      "licenseDeclared": "MIT",
-      "licenseConcluded": "MIT",
-      "copyrightText": "NOASSERTION"
-    },
-    {
       "name": "hasown",
       "SPDXID": "SPDXRef-d3fddea7d784",
       "versionInfo": "2.0.4",
       "downloadLocation": "https://registry.npmjs.org/hasown/-/hasown-2.0.4.tgz",
       "licenseDeclared": "MIT",
       "licenseConcluded": "MIT",
-      "copyrightText": "NOASSERTION"
-    },
-    {
-      "name": "hookified",
-      "SPDXID": "SPDXRef-ecefcfe2dcb6",
-      "versionInfo": "1.15.1",
-      "downloadLocation": "https://registry.npmjs.org/hookified/-/hookified-1.15.1.tgz",
-      "licenseDeclared": "MIT",
-      "licenseConcluded": "MIT",
-      "copyrightText": "NOASSERTION"
-    },
-    {
-      "name": "https-proxy-agent",
-      "SPDXID": "SPDXRef-80016b200cf4",
-      "versionInfo": "5.0.1",
-      "downloadLocation": "https://registry.npmjs.org/https-proxy-agent/-/https-proxy-agent-5.0.1.tgz",
-      "licenseDeclared": "MIT",
-      "licenseConcluded": "MIT",
-      "copyrightText": "NOASSERTION"
-    },
-    {
-      "name": "ieee754",
-      "SPDXID": "SPDXRef-1443548d5f62",
-      "versionInfo": "1.2.1",
-      "downloadLocation": "https://registry.npmjs.org/ieee754/-/ieee754-1.2.1.tgz",
-      "licenseDeclared": "BSD-3-Clause",
-      "licenseConcluded": "BSD-3-Clause",
       "copyrightText": "NOASSERTION"
     },
     {
@@ -3756,15 +3423,6 @@
       "copyrightText": "NOASSERTION"
     },
     {
-      "name": "keyv",
-      "SPDXID": "SPDXRef-41a27cd45613",
-      "versionInfo": "5.6.0",
-      "downloadLocation": "https://registry.npmjs.org/keyv/-/keyv-5.6.0.tgz",
-      "licenseDeclared": "MIT",
-      "licenseConcluded": "MIT",
-      "copyrightText": "NOASSERTION"
-    },
-    {
       "name": "language-subtag-registry",
       "SPDXID": "SPDXRef-1b3c728e32f9",
       "versionInfo": "0.3.23",
@@ -3789,15 +3447,6 @@
       "downloadLocation": "https://registry.npmjs.org/levn/-/levn-0.4.1.tgz",
       "licenseDeclared": "MIT",
       "licenseConcluded": "MIT",
-      "copyrightText": "NOASSERTION"
-    },
-    {
-      "name": "libsignal",
-      "SPDXID": "SPDXRef-ee000d20a9b2",
-      "versionInfo": "6.0.0",
-      "downloadLocation": "git+ssh://git@github.com/whiskeysockets/libsignal-node.git#bcea72df9ec34d9d9140ab30619cf479c7c144c7",
-      "licenseDeclared": "GPL-3.0",
-      "licenseConcluded": "GPL-3.0",
       "copyrightText": "NOASSERTION"
     },
     {
@@ -3936,15 +3585,6 @@
       "copyrightText": "NOASSERTION"
     },
     {
-      "name": "long",
-      "SPDXID": "SPDXRef-e64f938bfe27",
-      "versionInfo": "5.3.2",
-      "downloadLocation": "https://registry.npmjs.org/long/-/long-5.3.2.tgz",
-      "licenseDeclared": "Apache-2.0",
-      "licenseConcluded": "Apache-2.0",
-      "copyrightText": "NOASSERTION"
-    },
-    {
       "name": "loose-envify",
       "SPDXID": "SPDXRef-63f176e8c70a",
       "versionInfo": "1.4.0",
@@ -3976,15 +3616,6 @@
       "SPDXID": "SPDXRef-2651d7d34451",
       "versionInfo": "1.1.0",
       "downloadLocation": "https://registry.npmjs.org/math-intrinsics/-/math-intrinsics-1.1.0.tgz",
-      "licenseDeclared": "MIT",
-      "licenseConcluded": "MIT",
-      "copyrightText": "NOASSERTION"
-    },
-    {
-      "name": "media-typer",
-      "SPDXID": "SPDXRef-e5e03683170c",
-      "versionInfo": "2.0.0",
-      "downloadLocation": "https://registry.npmjs.org/media-typer/-/media-typer-2.0.0.tgz",
       "licenseDeclared": "MIT",
       "licenseConcluded": "MIT",
       "copyrightText": "NOASSERTION"
@@ -4057,15 +3688,6 @@
       "SPDXID": "SPDXRef-eb384a9e5687",
       "versionInfo": "2.1.3",
       "downloadLocation": "https://registry.npmjs.org/ms/-/ms-2.1.3.tgz",
-      "licenseDeclared": "MIT",
-      "licenseConcluded": "MIT",
-      "copyrightText": "NOASSERTION"
-    },
-    {
-      "name": "music-metadata",
-      "SPDXID": "SPDXRef-e2d298723508",
-      "versionInfo": "11.16.1",
-      "downloadLocation": "https://registry.npmjs.org/music-metadata/-/music-metadata-11.16.1.tgz",
       "licenseDeclared": "MIT",
       "licenseConcluded": "MIT",
       "copyrightText": "NOASSERTION"
@@ -4413,46 +4035,10 @@
       "copyrightText": "NOASSERTION"
     },
     {
-      "name": "protobufjs",
-      "SPDXID": "SPDXRef-0257ded8334e",
-      "versionInfo": "7.6.6",
-      "downloadLocation": "https://registry.npmjs.org/protobufjs/-/protobufjs-7.6.6.tgz",
-      "licenseDeclared": "BSD-3-Clause",
-      "licenseConcluded": "BSD-3-Clause",
-      "copyrightText": "NOASSERTION"
-    },
-    {
-      "name": "proxy-from-env",
-      "SPDXID": "SPDXRef-cbf9293f4632",
-      "versionInfo": "2.1.0",
-      "downloadLocation": "https://registry.npmjs.org/proxy-from-env/-/proxy-from-env-2.1.0.tgz",
-      "licenseDeclared": "MIT",
-      "licenseConcluded": "MIT",
-      "copyrightText": "NOASSERTION"
-    },
-    {
       "name": "punycode",
       "SPDXID": "SPDXRef-5aca407cd159",
       "versionInfo": "2.3.1",
       "downloadLocation": "https://registry.npmjs.org/punycode/-/punycode-2.3.1.tgz",
-      "licenseDeclared": "MIT",
-      "licenseConcluded": "MIT",
-      "copyrightText": "NOASSERTION"
-    },
-    {
-      "name": "qified",
-      "SPDXID": "SPDXRef-71b7761a559a",
-      "versionInfo": "0.10.1",
-      "downloadLocation": "https://registry.npmjs.org/qified/-/qified-0.10.1.tgz",
-      "licenseDeclared": "MIT",
-      "licenseConcluded": "MIT",
-      "copyrightText": "NOASSERTION"
-    },
-    {
-      "name": "qified/node_modules/hookified",
-      "SPDXID": "SPDXRef-76b940f9f469",
-      "versionInfo": "2.2.0",
-      "downloadLocation": "https://registry.npmjs.org/hookified/-/hookified-2.2.0.tgz",
       "licenseDeclared": "MIT",
       "licenseConcluded": "MIT",
       "copyrightText": "NOASSERTION"
@@ -4980,15 +4566,6 @@
       "copyrightText": "NOASSERTION"
     },
     {
-      "name": "strtok3",
-      "SPDXID": "SPDXRef-9b30b713749a",
-      "versionInfo": "10.8.0",
-      "downloadLocation": "https://registry.npmjs.org/strtok3/-/strtok3-10.8.0.tgz",
-      "licenseDeclared": "MIT",
-      "licenseConcluded": "MIT",
-      "copyrightText": "NOASSERTION"
-    },
-    {
       "name": "styled-jsx",
       "SPDXID": "SPDXRef-b393058be03c",
       "versionInfo": "5.1.6",
@@ -5097,15 +4674,6 @@
       "copyrightText": "NOASSERTION"
     },
     {
-      "name": "token-types",
-      "SPDXID": "SPDXRef-d3190e08b668",
-      "versionInfo": "6.2.0",
-      "downloadLocation": "https://registry.npmjs.org/token-types/-/token-types-6.2.0.tgz",
-      "licenseDeclared": "MIT",
-      "licenseConcluded": "MIT",
-      "copyrightText": "NOASSERTION"
-    },
-    {
       "name": "tree-kill",
       "SPDXID": "SPDXRef-0a432ed6cacc",
       "versionInfo": "1.2.2",
@@ -5205,15 +4773,6 @@
       "copyrightText": "NOASSERTION"
     },
     {
-      "name": "uint8array-extras",
-      "SPDXID": "SPDXRef-06544b52fe06",
-      "versionInfo": "1.6.0",
-      "downloadLocation": "https://registry.npmjs.org/uint8array-extras/-/uint8array-extras-1.6.0.tgz",
-      "licenseDeclared": "MIT",
-      "licenseConcluded": "MIT",
-      "copyrightText": "NOASSERTION"
-    },
-    {
       "name": "unbox-primitive",
       "SPDXID": "SPDXRef-79c5de6f5ab1",
       "versionInfo": "1.1.0",
@@ -5304,15 +4863,6 @@
       "copyrightText": "NOASSERTION"
     },
     {
-      "name": "win-guid",
-      "SPDXID": "SPDXRef-180b88b204e5",
-      "versionInfo": "0.2.1",
-      "downloadLocation": "https://registry.npmjs.org/win-guid/-/win-guid-0.2.1.tgz",
-      "licenseDeclared": "MIT",
-      "licenseConcluded": "MIT",
-      "copyrightText": "NOASSERTION"
-    },
-    {
       "name": "word-wrap",
       "SPDXID": "SPDXRef-cdf209c5313d",
       "versionInfo": "1.2.5",
@@ -5398,17 +4948,8 @@
       "SPDXID": "SPDXRef-de23360922b6",
       "versionInfo": "0.1.0",
       "downloadLocation": "NOASSERTION",
-      "licenseDeclared": "NOASSERTION",
-      "licenseConcluded": "NOASSERTION",
-      "copyrightText": "NOASSERTION"
-    },
-    {
-      "name": "packages/provider-baileys",
-      "SPDXID": "SPDXRef-ab436f3a7bc2",
-      "versionInfo": "0.1.0",
-      "downloadLocation": "NOASSERTION",
-      "licenseDeclared": "NOASSERTION",
-      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "0BSD",
+      "licenseConcluded": "0BSD",
       "copyrightText": "NOASSERTION"
     },
     {
@@ -5416,8 +4957,8 @@
       "SPDXID": "SPDXRef-4be92b11caab",
       "versionInfo": "0.1.0",
       "downloadLocation": "NOASSERTION",
-      "licenseDeclared": "NOASSERTION",
-      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "0BSD",
+      "licenseConcluded": "0BSD",
       "copyrightText": "NOASSERTION"
     },
     {
@@ -5425,8 +4966,8 @@
       "SPDXID": "SPDXRef-562bf2380859",
       "versionInfo": "0.1.0",
       "downloadLocation": "NOASSERTION",
-      "licenseDeclared": "NOASSERTION",
-      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "0BSD",
+      "licenseConcluded": "0BSD",
       "copyrightText": "NOASSERTION"
     },
     {
@@ -5434,8 +4975,8 @@
       "SPDXID": "SPDXRef-2694889eb2ad",
       "versionInfo": "0.1.0",
       "downloadLocation": "NOASSERTION",
-      "licenseDeclared": "NOASSERTION",
-      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "0BSD",
+      "licenseConcluded": "0BSD",
       "copyrightText": "NOASSERTION"
     }
   ]

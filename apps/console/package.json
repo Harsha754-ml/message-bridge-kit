@@ -1,6 +1,7 @@
 {
   "name": "@messagebridge/console",
   "version": "0.1.0",
+  "license": "0BSD",
   "private": true,
   "scripts": {
     "dev": "next dev -p 3000 -H 127.0.0.1",

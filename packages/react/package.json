@@ -1,6 +1,7 @@
 {
   "name": "@messagebridge/react",
   "version": "0.1.0",
+  "license": "0BSD",
   "private": true,
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

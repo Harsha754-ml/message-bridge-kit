@@ -13,7 +13,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/node-%3E%3D20.0.0-0f172a?style=flat-square" alt="Node.js >= 20" />
   <img src="https://img.shields.io/badge/status-experimental-b45309?style=flat-square" alt="Experimental" />
-  <img src="https://img.shields.io/badge/license-pending%20legal%20review-64748b?style=flat-square" alt="License Pending Legal Review" />
+  <img src="https://img.shields.io/badge/core%20license-0BSD-0f172a?style=flat-square" alt="Core License: 0BSD" />
 </p>
 
 ---
@@ -149,4 +149,4 @@ export function InboxStatus({ scopedToken }: { scopedToken: string }) {
 
 ## Licensing & Legal Notices
 
-Root `LICENSE` is intentionally omitted pending legal review of `@whiskeysockets/baileys`'s transitive `libsignal@6.0.0` (`GPL-3.0`) dependency and sidecar separation. See [LICENSING.md](LICENSING.md), [docs/LICENSING-DECISION.md](docs/LICENSING-DECISION.md), [legal/SBOM-LICENSE-AUDIT.md](legal/SBOM-LICENSE-AUDIT.md), and [legal/THIRD-PARTY-NOTICES.md](legal/THIRD-PARTY-NOTICES.md).
+Original MessageBridge Kit Core components in this repository are licensed under **`0BSD`** ([LICENSE](LICENSE)) — allowing commercial use, modification, and redistribution without mandatory attribution. Third-party dependencies retain their upstream licenses (including optional `LGPL-3.0-or-later` Sharp binaries in `apps/console`). The experimental Baileys sidecar (`libsignal@6.0.0`, `GPL-3.0`) is maintained in a separate repository (`messagebridge-baileys-adapter`). See [LICENSING.md](LICENSING.md), [docs/LICENSING-DECISION.md](docs/LICENSING-DECISION.md), [legal/SBOM-LICENSE-AUDIT.md](legal/SBOM-LICENSE-AUDIT.md), and [legal/THIRD-PARTY-NOTICES.md](legal/THIRD-PARTY-NOTICES.md).
