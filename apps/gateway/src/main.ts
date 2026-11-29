@@ -77,6 +77,8 @@ export async function buildGatewayServer() {
     mediaStorageDir: config.mediaStorageDir,
     maxMediaSizeBytes: config.maxMediaSizeBytes,
     sessionEncryptionKey: config.sessionEncryptionKey,
+    baileysAdapterUrl: config.baileysAdapterUrl,
+    adapterRpcSecret: config.adapterRpcSecret,
     logLevel: config.logLevel,
   });
 
@@ -89,6 +91,7 @@ export async function buildGatewayServer() {
     sessionEncryptionKey: config.sessionEncryptionKey,
     scopedTokenSecret: config.scopedTokenSecret,
     bootstrapAdminKey: config.bootstrapAdminKey,
+    adapterRpcSecret: config.adapterRpcSecret,
     dbProfile: config.dbProfile,
     startedAt,
   });

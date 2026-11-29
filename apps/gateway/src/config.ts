@@ -28,5 +28,7 @@ export const config = {
     process.env.BOOTSTRAP_ADMIN_KEY || 'mbk_admin_local_dev_key_change_in_prod',
   webhookTimeoutMs: Number(process.env.WEBHOOK_TIMEOUT_MS || 10000),
   webhookMaxAttempts: Number(process.env.WEBHOOK_MAX_ATTEMPTS || 5),
+  baileysAdapterUrl: process.env.BAILEYS_ADAPTER_URL || 'http://127.0.0.1:4100',
+  adapterRpcSecret: process.env.ADAPTER_RPC_SECRET || 'dev-only-adapter-rpc-secret',
   logLevel: process.env.LOG_LEVEL || 'info',
 };

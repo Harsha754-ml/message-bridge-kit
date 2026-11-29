@@ -14,9 +14,9 @@ import {
   type ProviderId,
   type WebhookEventType,
 } from '@messagebridge/contracts';
-import { BaileysProvider } from '@messagebridge/provider-baileys';
 import { MetaCloudProvider } from '@messagebridge/provider-meta';
 import type { GatewayRepository } from '../database/repositories';
+import { RemoteAdapterProvider } from './remoteAdapterProvider';
 import type { WebhookOutboxWorker } from './webhookWorker';
 
 const MIME_EXT_MAP: Record<string, string> = {
@@ -58,6 +58,8 @@ export class GatewayManager {
       mediaStorageDir: string;
       maxMediaSizeBytes: number;
       sessionEncryptionKey: string;
+      baileysAdapterUrl: string;
+      adapterRpcSecret: string;
       logLevel: string;
     },
   ) {}
@@ -338,16 +340,28 @@ export class GatewayManager {
     const provider: MessagingProvider =
       providerId === 'meta-cloud'
         ? new MetaCloudProvider()
-        : new BaileysProvider({
-            authDir: path.join(this.cfg.authStorageDir, tenantId, connectionId),
-            encryptionKey: this.cfg.sessionEncryptionKey,
-            maxMediaSizeBytes: this.cfg.maxMediaSizeBytes,
-            logLevel: this.cfg.logLevel,
+        : new RemoteAdapterProvider({
+            baseUrl: this.cfg.baileysAdapterUrl,
+            rpcSecret: this.cfg.adapterRpcSecret,
+            tenantId,
+            connectionId,
           });
 
     provider.setEventHandler((event) => this.handleProviderEvent(tenantId, connectionId, event));
     this.providers.set(connectionId, provider);
     return provider;
+  }
+
+  async handleRemoteProviderEvent(
+    tenantId: string,
+    connectionId: string,
+    event: ProviderEvent,
+  ): Promise<void> {
+    const provider = this.providers.get(connectionId);
+    if (event.kind === 'state' && provider instanceof RemoteAdapterProvider) {
+      provider.updateCachedSnapshot(event.snapshot);
+    }
+    await this.handleProviderEvent(tenantId, connectionId, event);
   }
 
   private async handleProviderEvent(

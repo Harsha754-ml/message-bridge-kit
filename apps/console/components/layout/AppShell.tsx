@@ -20,6 +20,7 @@ import {
 import { api } from '@/lib/api';
 import { cn } from '@/lib/utils';
 import { useConsole } from '@/components/providers/ConsoleProviders';
+import { useToast } from '@/components/providers/ToastProvider';
 import { ConnectionBadge } from '@/components/ui/ConnectionBadge';
 
 const NAV_ITEMS = [
@@ -36,6 +37,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const queryClient = useQueryClient();
   const { connections, gatewayReachable, demoMode, toggleDemoMode } = useConsole();
+  const { toast } = useToast();
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   const primary = connections[0];
@@ -43,6 +45,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const handleResetDemo = async () => {
     await api.resetDemoData();
     queryClient.invalidateQueries();
+    toast('Demo data reset to initial state');
   };
 
   const navContent = (

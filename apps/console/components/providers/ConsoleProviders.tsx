@@ -10,6 +10,7 @@ import {
   type MessageDTO,
 } from '@messagebridge/contracts';
 import { api, getScopedToken, isDemoModeEnabled, setDemoModeEnabled, WS_URL } from '@/lib/api';
+import { ToastProvider } from '@/components/providers/ToastProvider';
 
 interface ConsoleContextValue {
   connections: ConnectionDTO[];
@@ -183,7 +184,9 @@ export function ConsoleProviders({ children }: { children: React.ReactNode }) {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <RealtimeBridge>{children}</RealtimeBridge>
+      <ToastProvider>
+        <RealtimeBridge>{children}</RealtimeBridge>
+      </ToastProvider>
     </QueryClientProvider>
   );
 }

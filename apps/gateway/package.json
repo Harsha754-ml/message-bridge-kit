@@ -16,7 +16,6 @@
     "@fastify/multipart": "^9.0.3",
     "@fastify/rate-limit": "^10.2.2",
     "@messagebridge/contracts": "*",
-    "@messagebridge/provider-baileys": "*",
     "@messagebridge/provider-meta": "*",
     "dotenv": "^16.4.7",
     "fastify": "^5.2.1",

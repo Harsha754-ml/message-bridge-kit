@@ -64,6 +64,7 @@ export function registerV1Routes(
     sessionEncryptionKey: string;
     scopedTokenSecret: string;
     bootstrapAdminKey: string;
+    adapterRpcSecret: string;
     dbProfile: 'sqlite' | 'postgres';
     startedAt: number;
   },
@@ -77,6 +78,7 @@ export function registerV1Routes(
     sessionEncryptionKey,
     scopedTokenSecret,
     bootstrapAdminKey,
+    adapterRpcSecret,
     dbProfile,
     startedAt,
   } = deps;
@@ -99,6 +101,33 @@ export function registerV1Routes(
       dbProfile,
       uptimeSeconds: Math.floor((Date.now() - startedAt) / 1000),
     };
+  });
+
+  // Internal HTTP/RPC callback from independent adapter sidecar
+  app.post('/internal/v1/adapter-events', async (req, reply) => {
+    if (req.headers['x-adapter-secret'] !== adapterRpcSecret) {
+      return reply.code(401).send({ error: { code: 'UNAUTHORIZED', message: 'Invalid adapter secret' } });
+    }
+    const body = req.body as {
+      tenantId: string;
+      connectionId: string;
+      event: Record<string, unknown>;
+    };
+    if (!body?.tenantId || !body?.connectionId || !body?.event) {
+      return reply.code(400).send({ error: { code: 'VALIDATION_ERROR', message: 'Invalid event payload' } });
+    }
+    const ev = body.event as unknown as Parameters<typeof manager.handleRemoteProviderEvent>[2];
+    if (
+      ev.kind === 'message' &&
+      typeof (ev.message as unknown as { mediaBufferBase64?: string }).mediaBufferBase64 === 'string'
+    ) {
+      ev.message.mediaBuffer = Buffer.from(
+        (ev.message as unknown as { mediaBufferBase64: string }).mediaBufferBase64,
+        'base64',
+      );
+    }
+    await manager.handleRemoteProviderEvent(body.tenantId, body.connectionId, ev);
+    return { ok: true };
   });
 
   // All other /v1 routes require tenant-scoped authentication
