@@ -9,12 +9,14 @@ import {
   type ConversationDTO,
   type MessageDTO,
 } from '@messagebridge/contracts';
-import { api, getScopedToken, WS_URL } from '@/lib/api';
+import { api, getScopedToken, isDemoModeEnabled, setDemoModeEnabled, WS_URL } from '@/lib/api';
 
 interface ConsoleContextValue {
   connections: ConnectionDTO[];
   gatewayReachable: boolean;
   socketConnected: boolean;
+  demoMode: boolean;
+  toggleDemoMode: (enabled: boolean) => void;
   refreshConnections: () => void;
 }
 
@@ -22,6 +24,8 @@ const ConsoleContext = createContext<ConsoleContextValue>({
   connections: [],
   gatewayReachable: true,
   socketConnected: false,
+  demoMode: false,
+  toggleDemoMode: () => undefined,
   refreshConnections: () => undefined,
 });
 
@@ -34,6 +38,18 @@ function RealtimeBridge({ children }: { children: React.ReactNode }) {
   const [connections, setConnections] = useState<ConnectionDTO[]>([]);
   const [gatewayReachable, setGatewayReachable] = useState(true);
   const [socketConnected, setSocketConnected] = useState(false);
+  const [demoMode, setDemoMode] = useState(false);
+
+  const toggleDemoMode = (enabled: boolean) => {
+    setDemoModeEnabled(enabled);
+    setDemoMode(enabled);
+    queryClient.clear();
+    refreshConnections();
+  };
+
+  useEffect(() => {
+    setDemoMode(isDemoModeEnabled());
+  }, []);
 
   const refreshConnections = () => {
     api
@@ -149,8 +165,9 @@ function RealtimeBridge({ children }: { children: React.ReactNode }) {
   }, [queryClient]);
 
   const value = useMemo(
-    () => ({ connections, gatewayReachable, socketConnected, refreshConnections }),
-    [connections, gatewayReachable, socketConnected],
+    () => ({ connections, gatewayReachable, socketConnected, demoMode, toggleDemoMode, refreshConnections }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [connections, gatewayReachable, socketConnected, demoMode],
   );
 
   return <ConsoleContext.Provider value={value}>{children}</ConsoleContext.Provider>;

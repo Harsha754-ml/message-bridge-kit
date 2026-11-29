@@ -15,6 +15,7 @@ import {
   UpdateContactSchema,
 } from '@messagebridge/contracts';
 import type { GatewayRepository } from '../database/repositories';
+import { DEMO_TENANT_ID, DemoStore } from '../demo/demoStore';
 import { createAuthHook, requireScope } from '../security/authMiddleware';
 import {
   encryptSecret,
@@ -86,6 +87,8 @@ export function registerV1Routes(
     bootstrapAdminKey,
   });
 
+  const demoStore = new DemoStore();
+
   // Public readiness check (no secrets)
   app.get('/v1/health', async () => {
     const databaseHealthy = repo.healthCheck();
@@ -128,11 +131,25 @@ export function registerV1Routes(
       return { token, expiresAt: new Date(exp * 1000).toISOString(), scopes: allowedScopes };
     });
 
+    // ---- Demo Mode Reset (ten_demo only) ----
+    scoped.post('/v1/demo/reset', async (req, reply) => {
+      if (req.auth!.tenantId !== DEMO_TENANT_ID) {
+        return reply.code(403).send({
+          error: { code: 'FORBIDDEN', message: 'Demo reset is only available for ten_demo' },
+        });
+      }
+      demoStore.reset();
+      return { reset: true };
+    });
+
     // ---- Connections ----
     scoped.get(
       '/v1/connections',
       { preHandler: requireScope('connections:read') },
       async (req) => {
+        if (req.auth!.tenantId === DEMO_TENANT_ID) {
+          return { data: demoStore.getConnections() };
+        }
         return { data: manager.listConnections(req.auth!.tenantId) };
       },
     );
@@ -161,9 +178,17 @@ export function registerV1Routes(
       '/v1/connections/:id',
       { preHandler: requireScope('connections:read') },
       async (req, reply) => {
+        const id = (req.params as { id: string }).id;
+        if (req.auth!.tenantId === DEMO_TENANT_ID) {
+          const demoConn = demoStore.getConnection(id);
+          if (!demoConn) {
+            return reply.code(404).send({ error: { code: 'NOT_FOUND', message: 'Connection not found' } });
+          }
+          return demoConn;
+        }
         const conn = manager.getConnectionDTO(
           req.auth!.tenantId,
-          (req.params as { id: string }).id,
+          id,
         );
         if (!conn) {
           return reply.code(404).send({ error: { code: 'NOT_FOUND', message: 'Connection not found' } });
@@ -176,6 +201,14 @@ export function registerV1Routes(
       '/v1/connections/:id/connect',
       { preHandler: requireScope('connections:write') },
       async (req, reply) => {
+        if (req.auth!.tenantId === DEMO_TENANT_ID) {
+          return reply.code(403).send({
+            error: {
+              code: 'DEMO_MODE_READONLY',
+              message: 'Live provider pairing is disabled in Demo Mode. See Getting Started to run locally.',
+            },
+          });
+        }
         try {
           return await manager.connect(
             req.auth!.tenantId,
@@ -247,6 +280,14 @@ export function registerV1Routes(
           limit?: string;
           offset?: string;
         };
+        if (req.auth!.tenantId === DEMO_TENANT_ID) {
+          return {
+            data: demoStore.listConversations({
+              search: q.search,
+              unreadOnly: q.unreadOnly === 'true',
+            }),
+          };
+        }
         const items = repo.listConversations(req.auth!.tenantId, {
           search: q.search,
           unreadOnly: q.unreadOnly === 'true',
@@ -262,6 +303,13 @@ export function registerV1Routes(
       { preHandler: requireScope('messages:read') },
       async (req, reply) => {
         const id = (req.params as { id: string }).id;
+        if (req.auth!.tenantId === DEMO_TENANT_ID) {
+          const demo = demoStore.getConversation(id);
+          if (!demo) {
+            return reply.code(404).send({ error: { code: 'NOT_FOUND', message: 'Conversation not found' } });
+          }
+          return demo;
+        }
         const conversation = repo.getConversationById(req.auth!.tenantId, id);
         if (!conversation) {
           return reply.code(404).send({ error: { code: 'NOT_FOUND', message: 'Conversation not found' } });
@@ -276,6 +324,13 @@ export function registerV1Routes(
       { preHandler: requireScope('messages:write') },
       async (req, reply) => {
         const id = (req.params as { id: string }).id;
+        if (req.auth!.tenantId === DEMO_TENANT_ID) {
+          const updated = demoStore.markRead(id);
+          if (!updated) {
+            return reply.code(404).send({ error: { code: 'NOT_FOUND', message: 'Conversation not found' } });
+          }
+          return updated;
+        }
         const updated = repo.markConversationRead(req.auth!.tenantId, id);
         if (!updated) {
           return reply.code(404).send({ error: { code: 'NOT_FOUND', message: 'Conversation not found' } });
@@ -304,6 +359,14 @@ export function registerV1Routes(
           return reply.code(400).send({
             error: { code: 'VALIDATION_ERROR', message: parsed.error.issues[0]?.message },
           });
+        }
+
+        if (req.auth!.tenantId === DEMO_TENANT_ID) {
+          const demoResult = demoStore.sendDemoText(parsed.data.conversationId, parsed.data.text);
+          if (!demoResult) {
+            return reply.code(404).send({ error: { code: 'NOT_FOUND', message: 'Demo conversation not found' } });
+          }
+          return demoResult;
         }
 
         try {
@@ -433,6 +496,9 @@ export function registerV1Routes(
       { preHandler: requireScope('contacts:read') },
       async (req) => {
         const q = req.query as { search?: string };
+        if (req.auth!.tenantId === DEMO_TENANT_ID) {
+          return { data: demoStore.listContacts(q.search) };
+        }
         return { data: repo.listContacts(req.auth!.tenantId, q.search) };
       },
     );
@@ -447,9 +513,20 @@ export function registerV1Routes(
             error: { code: 'VALIDATION_ERROR', message: parsed.error.issues[0]?.message },
           });
         }
+        const id = (req.params as { id: string }).id;
+        if (req.auth!.tenantId === DEMO_TENANT_ID) {
+          const updatedDemo = demoStore.updateContact(id, {
+            ...parsed.data,
+            email: parsed.data.email === '' ? null : parsed.data.email,
+          });
+          if (!updatedDemo) {
+            return reply.code(404).send({ error: { code: 'NOT_FOUND', message: 'Contact not found' } });
+          }
+          return updatedDemo;
+        }
         const updated = repo.updateContactCrm(
           req.auth!.tenantId,
-          (req.params as { id: string }).id,
+          id,
           parsed.data,
         );
         if (!updated) {
@@ -465,6 +542,9 @@ export function registerV1Routes(
       '/v1/webhooks',
       { preHandler: requireScope('webhooks:manage') },
       async (req) => {
+        if (req.auth!.tenantId === DEMO_TENANT_ID) {
+          return { data: demoStore.listWebhooks() };
+        }
         return { data: repo.listWebhooks(req.auth!.tenantId) };
       },
     );
@@ -516,6 +596,9 @@ export function registerV1Routes(
       '/v1/webhooks/deliveries',
       { preHandler: requireScope('webhooks:manage') },
       async (req) => {
+        if (req.auth!.tenantId === DEMO_TENANT_ID) {
+          return { data: demoStore.listDeliveries() };
+        }
         const q = req.query as { webhookId?: string };
         return { data: repo.listWebhookDeliveries(req.auth!.tenantId, q.webhookId) };
       },
@@ -585,6 +668,9 @@ export function registerV1Routes(
       { preHandler: requireScope('connections:read') },
       async (req) => {
         const tenantId = req.auth!.tenantId;
+        if (tenantId === DEMO_TENANT_ID) {
+          return demoStore.getDiagnostics(Math.floor((Date.now() - startedAt) / 1000));
+        }
         return {
           gatewayHealthy: true,
           databaseHealthy: repo.healthCheck(),

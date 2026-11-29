@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 260" fill="none">
+  <rect width="820" height="260" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <rect x="30" y="40" width="180" height="72" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="120" y="72" text-anchor="middle" fill="#0F172A" font-family="Inter, sans-serif" font-size="13" font-weight="700">Your App / CRM</text>
+  <text x="120" y="92" text-anchor="middle" fill="#64748B" font-family="Inter, sans-serif" font-size="11">Next.js · Express · FastAPI</text>
+  <rect x="30" y="148" width="180" height="72" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="120" y="180" text-anchor="middle" fill="#0F172A" font-family="Inter, sans-serif" font-size="13" font-weight="700">Reference Console</text>
+  <text x="120" y="200" text-anchor="middle" fill="#64748B" font-family="Inter, sans-serif" font-size="11">apps/console (Scoped Token)</text>
+  <rect x="300" y="68" width="220" height="124" rx="10" fill="#0F172A"/>
+  <text x="410" y="106" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="14" font-weight="700">MessageBridge Gateway</text>
+  <text x="410" y="128" text-anchor="middle" fill="#CBD5E1" font-family="Inter, sans-serif" font-size="11">/v1 REST + Socket.IO + Outbox</text>
+  <text x="410" y="148" text-anchor="middle" fill="#94A3B8" font-family="Inter, sans-serif" font-size="11">SQLite · Auth · Tenant Isolation</text>
+  <text x="410" y="168" text-anchor="middle" fill="#94A3B8" font-family="Inter, sans-serif" font-size="11">HMAC-SHA256 Webhooks</text>
+  <rect x="610" y="40" width="180" height="72" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="700" y="72" text-anchor="middle" fill="#0F172A" font-family="Inter, sans-serif" font-size="13" font-weight="700">provider-baileys</text>
+  <text x="700" y="92" text-anchor="middle" fill="#B45309" font-family="Inter, sans-serif" font-size="11">Experimental · AES-256-GCM</text>
+  <rect x="610" y="148" width="180" height="72" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-dasharray="4 4"/>
+  <text x="700" y="180" text-anchor="middle" fill="#475569" font-family="Inter, sans-serif" font-size="13" font-weight="700">provider-meta</text>
+  <text x="700" y="200" text-anchor="middle" fill="#64748B" font-family="Inter, sans-serif" font-size="11">Planned (501 Stub)</text>
+  <path d="M210 76H300M210 184H300M520 110H610M520 154H610" stroke="#64748B" stroke-width="2"/>
+</svg>

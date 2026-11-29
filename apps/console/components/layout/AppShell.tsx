@@ -3,17 +3,21 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useQueryClient } from '@tanstack/react-query';
 import {
+  FlaskConical,
   KeyRound,
   LayoutDashboard,
   Menu,
   MessageSquare,
   Plug,
+  RotateCcw,
   Settings,
   Users,
   Webhook,
   X,
 } from 'lucide-react';
+import { api } from '@/lib/api';
 import { cn } from '@/lib/utils';
 import { useConsole } from '@/components/providers/ConsoleProviders';
 import { ConnectionBadge } from '@/components/ui/ConnectionBadge';
@@ -30,18 +34,44 @@ const NAV_ITEMS = [
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const { connections, gatewayReachable } = useConsole();
+  const queryClient = useQueryClient();
+  const { connections, gatewayReachable, demoMode, toggleDemoMode } = useConsole();
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   const primary = connections[0];
+
+  const handleResetDemo = async () => {
+    await api.resetDemoData();
+    queryClient.invalidateQueries();
+  };
 
   const navContent = (
     <div className="flex h-full flex-col bg-white">
       <div className="flex h-14 items-center justify-between border-b border-slate-200 px-5">
         <Link href="/" className="flex items-center gap-2.5" onClick={() => setMobileNavOpen(false)}>
-          <div className="flex h-7 w-7 items-center justify-center rounded-md bg-emerald-700 text-xs font-bold text-white">
-            MB
-          </div>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 64 64"
+            fill="none"
+            className="h-7 w-7 shrink-0"
+            aria-hidden="true"
+          >
+            <rect width="64" height="64" rx="14" fill="#0F172A" />
+            <path
+              d="M18 42V22L32 33L46 22V42"
+              stroke="#FFFFFF"
+              strokeWidth="4.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M18 42H25M39 42H46"
+              stroke="#FFFFFF"
+              strokeWidth="4.5"
+              strokeLinecap="round"
+            />
+            <circle cx="32" cy="19" r="3" fill="#FFFFFF" />
+          </svg>
           <div className="leading-tight">
             <div className="text-sm font-semibold tracking-tight text-slate-900">
               MessageBridge
@@ -88,7 +118,20 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         })}
       </nav>
 
-      <div className="border-t border-slate-200 p-4 space-y-1.5">
+      <div className="border-t border-slate-200 p-4 space-y-2.5">
+        <button
+          type="button"
+          onClick={() => toggleDemoMode(!demoMode)}
+          className={cn(
+            'flex w-full items-center justify-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors',
+            demoMode
+              ? 'border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100'
+              : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50',
+          )}
+        >
+          <FlaskConical className="h-3.5 w-3.5" />
+          {demoMode ? 'Exit Demo Mode' : 'Try Demo Mode'}
+        </button>
         <div className="flex items-center justify-between">
           <span className="text-xs font-medium text-slate-500">Gateway</span>
           {gatewayReachable && primary ? (
@@ -140,7 +183,36 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </div>
       )}
 
-      <main className="flex-1 overflow-y-auto">{children}</main>
+      <main className="flex-1 overflow-y-auto">
+        {demoMode && (
+          <div
+            role="status"
+            className="flex flex-wrap items-center justify-between gap-2 border-b border-amber-200 bg-amber-50 px-4 py-2 text-xs text-amber-950"
+          >
+            <div className="flex items-center gap-2 font-medium">
+              <FlaskConical className="h-3.5 w-3.5 text-amber-700" />
+              <span>DEMO DATA — no real provider connected (outbound network blocked)</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={handleResetDemo}
+                className="inline-flex items-center gap-1 rounded border border-amber-300 bg-white px-2 py-0.5 font-medium text-amber-900 hover:bg-amber-100"
+              >
+                <RotateCcw className="h-3 w-3" />
+                Reset Demo Data
+              </button>
+              <Link
+                href="/settings"
+                className="rounded border border-amber-300 bg-white px-2 py-0.5 font-medium text-amber-900 hover:bg-amber-100"
+              >
+                Local Setup
+              </Link>
+            </div>
+          </div>
+        )}
+        {children}
+      </main>
     </div>
   );
 }

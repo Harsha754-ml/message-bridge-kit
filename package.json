@@ -20,7 +20,8 @@
     "test:e2e": "playwright test",
     "db:init": "npm run db:init --workspace=apps/gateway",
     "audit:licenses": "node scripts/audit-licenses.mjs",
-    "audit:security": "node scripts/audit-security.mjs"
+    "audit:security": "node scripts/audit-security.mjs",
+    "sbom:generate": "node scripts/generate-sbom.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.51.1",

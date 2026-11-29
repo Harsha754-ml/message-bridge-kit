@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 150" fill="none">
+  <rect width="820" height="150" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <rect x="24" y="40" width="150" height="70" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="99" y="72" text-anchor="middle" fill="#0F172A" font-family="Inter, sans-serif" font-size="12" font-weight="700">Provider Event</text>
+  <text x="99" y="90" text-anchor="middle" fill="#64748B" font-family="Inter, sans-serif" font-size="10">Baileys / Adapter</text>
+  <rect x="228" y="40" width="160" height="70" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="308" y="72" text-anchor="middle" fill="#0F172A" font-family="Inter, sans-serif" font-size="12" font-weight="700">Contracts Mapper</text>
+  <text x="308" y="90" text-anchor="middle" fill="#64748B" font-family="Inter, sans-serif" font-size="10">EventEnvelope v1</text>
+  <rect x="442" y="40" width="160" height="70" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="522" y="72" text-anchor="middle" fill="#0F172A" font-family="Inter, sans-serif" font-size="12" font-weight="700">SQLite + Outbox</text>
+  <text x="522" y="90" text-anchor="middle" fill="#64748B" font-family="Inter, sans-serif" font-size="10">Dedupe + Tenant Scope</text>
+  <rect x="656" y="40" width="140" height="70" rx="8" fill="#0F172A"/>
+  <text x="726" y="72" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="12" font-weight="700">Signed Webhook</text>
+  <text x="726" y="90" text-anchor="middle" fill="#CBD5E1" font-family="Inter, sans-serif" font-size="10">HMAC-SHA256 + WS</text>
+  <path d="M174 75H228M388 75H442M602 75H656" stroke="#475569" stroke-width="2"/>
+</svg>

@@ -98,9 +98,10 @@ function DeliveryText({ status }: { status: DeliveryStatus }) {
 function InboxContent() {
   const searchParams = useSearchParams();
   const queryClient = useQueryClient();
-  const { connections } = useConsole();
+  const { connections, demoMode } = useConsole();
   const activeConn = connections.find((c) => c.status === 'CONNECTED') || connections[0];
   const isConnected = activeConn?.status === 'CONNECTED';
+  const canSendText = isConnected || demoMode;
 
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [mobileShowContact, setMobileShowContact] = useState(false);
@@ -328,7 +329,7 @@ function InboxContent() {
               </button>
             </header>
 
-            {!isConnected && (
+            {!canSendText && (
               <div className="flex items-center justify-between border-b border-amber-200 bg-amber-50 px-4 py-2 text-xs text-amber-800">
                 <span className="flex items-center gap-1.5">
                   <AlertTriangle className="h-3.5 w-3.5 text-amber-600" />
@@ -421,20 +422,27 @@ function InboxContent() {
                 <textarea
                   rows={1}
                   value={text}
-                  disabled={!isConnected || sendMut.isPending}
+                  disabled={!canSendText || sendMut.isPending}
                   onChange={(e) => setText(e.target.value)}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' && !e.shiftKey) {
                       e.preventDefault();
-                      if (isConnected && (text.trim() || file)) sendMut.mutate();
+                      if (canSendText && (text.trim() || file)) sendMut.mutate();
                     }
                   }}
-                  placeholder={isConnected ? 'Type a message...' : 'Connect provider to reply'}
+                  placeholder={
+                    demoMode
+                      ? 'Send a local demo reply (in-memory only)...'
+                      : isConnected
+                        ? 'Type a message...'
+                        : 'Connect provider to reply'
+                  }
                   className="min-h-[40px] flex-1 resize-none rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none disabled:bg-slate-50"
                 />
                 <button
                   type="button"
-                  disabled={!isConnected || sendMut.isPending || (!text.trim() && !file)}
+                  aria-label="Send"
+                  disabled={!canSendText || sendMut.isPending || (!text.trim() && !file)}
                   onClick={() => sendMut.mutate()}
                   className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-md bg-emerald-700 px-4 text-sm font-medium text-white hover:bg-emerald-800 disabled:opacity-50"
                 >

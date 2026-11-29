@@ -18,13 +18,36 @@ export const GATEWAY_URL =
 export const WS_URL =
   process.env.NEXT_PUBLIC_WS_URL || 'http://127.0.0.1:4000';
 
-let cachedToken: { token: string; expiresAtMs: number } | null = null;
+let cachedToken: { token: string; expiresAtMs: number; demo: boolean } | null = null;
+
+export function isDemoModeEnabled(): boolean {
+  if (typeof window === 'undefined') return false;
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('demo') === '1') {
+    window.sessionStorage.setItem('mbk_demo_mode', '1');
+    return true;
+  }
+  if (params.get('demo') === '0') {
+    window.sessionStorage.removeItem('mbk_demo_mode');
+    return false;
+  }
+  return window.sessionStorage.getItem('mbk_demo_mode') === '1';
+}
+
+export function setDemoModeEnabled(enabled: boolean): void {
+  if (typeof window === 'undefined') return;
+  cachedToken = null;
+  if (enabled) window.sessionStorage.setItem('mbk_demo_mode', '1');
+  else window.sessionStorage.removeItem('mbk_demo_mode');
+}
 
 export async function getScopedToken(): Promise<string> {
-  if (cachedToken && Date.now() < cachedToken.expiresAtMs - 30_000) {
+  const demo = isDemoModeEnabled();
+  if (cachedToken && cachedToken.demo === demo && Date.now() < cachedToken.expiresAtMs - 30_000) {
     return cachedToken.token;
   }
-  const res = await fetch('/api/session', { cache: 'no-store' });
+  const endpoint = demo ? '/api/demo-session' : '/api/session';
+  const res = await fetch(endpoint, { cache: 'no-store' });
   if (!res.ok) {
     throw new Error('Gateway unavailable (could not obtain scoped session token)');
   }
@@ -32,6 +55,7 @@ export async function getScopedToken(): Promise<string> {
   cachedToken = {
     token: data.token,
     expiresAtMs: new Date(data.expiresAt).getTime(),
+    demo,
   };
   return data.token;
 }
@@ -174,4 +198,5 @@ export const api = {
       body: JSON.stringify({ olderThanDays }),
     }),
   exportTenantData: () => request<Record<string, unknown>>('/v1/tenants/export'),
+  resetDemoData: () => request<{ reset: boolean }>('/v1/demo/reset', { method: 'POST' }),
 };

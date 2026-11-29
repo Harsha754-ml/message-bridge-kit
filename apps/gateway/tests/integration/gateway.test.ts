@@ -120,3 +120,70 @@ test('gateway integration: tenant isolation, API key scopes/revocation, Meta 501
 
   fs.rmSync(tmpDir, { recursive: true, force: true });
 });
+
+test('gateway integration: demo mode isolation, local-only send, and reset', async () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'mbk-demo-'));
+  config.sqliteDbPath = path.join(tmpDir, 'demo.sqlite');
+  config.authStorageDir = path.join(tmpDir, 'auth');
+  config.mediaStorageDir = path.join(tmpDir, 'media');
+  const adminKey = config.bootstrapAdminKey;
+
+  const { app, db, io, webhookWorker } = await buildGatewayServer();
+
+  // Mint a scoped token for ten_demo
+  const tokRes = await app.inject({
+    method: 'POST',
+    url: '/v1/tokens/scoped',
+    headers: { Authorization: `Bearer ${adminKey}`, 'X-Tenant-Id': 'ten_demo' },
+    payload: { scopes: ['connections:read', 'connections:write', 'messages:read', 'messages:write'], ttlSeconds: 300 },
+  });
+  assert.equal(tokRes.statusCode, 200);
+  const demoToken = tokRes.json().token as string;
+
+  // Demo token cannot access real ten_default connection
+  const crossReal = await app.inject({
+    method: 'GET',
+    url: '/v1/connections/con_default_baileys',
+    headers: { Authorization: `Bearer ${demoToken}` },
+  });
+  assert.equal(crossReal.statusCode, 404);
+
+  // Demo connect is blocked (403 DEMO_MODE_READONLY)
+  const demoConnect = await app.inject({
+    method: 'POST',
+    url: '/v1/connections/con_demo_sandbox/connect',
+    headers: { Authorization: `Bearer ${demoToken}` },
+  });
+  assert.equal(demoConnect.statusCode, 403);
+  assert.equal(demoConnect.json().error.code, 'DEMO_MODE_READONLY');
+
+  // Demo send works in-memory and resets cleanly
+  const sendRes = await app.inject({
+    method: 'POST',
+    url: '/v1/messages/send',
+    headers: { Authorization: `Bearer ${demoToken}` },
+    payload: { conversationId: 'cnv_demo_1', text: 'Demo reply test' },
+  });
+  assert.equal(sendRes.statusCode, 200);
+  assert.equal(sendRes.json().message.content, 'Demo reply test');
+
+  const resetRes = await app.inject({
+    method: 'POST',
+    url: '/v1/demo/reset',
+    headers: { Authorization: `Bearer ${demoToken}` },
+  });
+  assert.equal(resetRes.statusCode, 200);
+
+  const afterReset = await app.inject({
+    method: 'GET',
+    url: '/v1/conversations/cnv_demo_1',
+    headers: { Authorization: `Bearer ${demoToken}` },
+  });
+  assert.equal(afterReset.json().messages.length, 3);
+
+  webhookWorker.stop();
+  io.close();
+  await app.close();
+  db.close();
+  fs.rmSync(tmpDir, { recursive: true, force: true });
+});
