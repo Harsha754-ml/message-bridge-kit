@@ -1,0 +1,290 @@
+openapi: 3.1.0
+info:
+  title: MessageBridge Kit API
+  version: 1.0.0
+  description: >
+    Self-hosted, provider-neutral messaging gateway API.
+    All endpoints under /v1 (except /v1/health) are tenant-scoped and require Bearer API key or short-lived scoped token authentication.
+servers:
+  - url: http://127.0.0.1:4000
+    description: Local Development Gateway
+security:
+  - BearerAuth: []
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      description: API key (mbk_live_...) or short-lived scoped token (mbk_tok_...)
+  schemas:
+    ErrorResponse:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: { type: string }
+            message: { type: string }
+            retryable: { type: boolean }
+    EventEnvelope:
+      type: object
+      required: [id, type, schemaVersion, createdAt, tenantId, connectionId, data]
+      properties:
+        id: { type: string, example: evt_1234567890abcdef }
+        type:
+          type: string
+          enum: [connection.updated, connection.qr, message.received, message.sent, message.status, contact.updated]
+        schemaVersion: { type: string, const: "1" }
+        createdAt: { type: string, format: date-time }
+        tenantId: { type: string, example: ten_default }
+        connectionId: { type: string, example: con_default_baileys }
+        data: { type: object, additionalProperties: true }
+paths:
+  /v1/health:
+    get:
+      summary: Gateway and database readiness check
+      security: []
+      responses:
+        "200":
+          description: Health status
+  /v1/tokens/scoped:
+    post:
+      summary: Mint a short-lived scoped token for browser/React clients
+      responses:
+        "200":
+          description: Scoped token issued
+  /v1/connections:
+    get:
+      summary: List tenant messaging connections
+      responses:
+        "200":
+          description: Connections list
+    post:
+      summary: Create a new provider connection
+      responses:
+        "201":
+          description: Connection created
+  /v1/connections/{id}:
+    get:
+      summary: Get connection details and capabilities
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Connection details
+  /v1/connections/{id}/connect:
+    post:
+      summary: Start connection / QR pairing
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Connection state updated
+        "501":
+          description: Feature not supported by provider
+  /v1/connections/{id}/disconnect:
+    post:
+      summary: Disconnect provider socket while preserving session
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Disconnected
+  /v1/connections/{id}/logout:
+    post:
+      summary: Logout and wipe encrypted provider session
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Logged out
+  /v1/connections/{id}/restart:
+    post:
+      summary: Restart provider connection
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Restarted
+  /v1/conversations:
+    get:
+      summary: List tenant conversations with search and unread filter
+      parameters:
+        - name: search
+          in: query
+          schema: { type: string }
+        - name: unreadOnly
+          in: query
+          schema: { type: boolean }
+        - name: limit
+          in: query
+          schema: { type: integer, default: 50 }
+        - name: offset
+          in: query
+          schema: { type: integer, default: 0 }
+      responses:
+        "200":
+          description: Paginated conversations
+  /v1/conversations/{id}:
+    get:
+      summary: Get conversation detail and messages
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Conversation and messages
+  /v1/conversations/{id}/read:
+    post:
+      summary: Mark conversation as read
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Marked read
+  /v1/messages/send:
+    post:
+      summary: Send a text message (supports Idempotency-Key header)
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          schema: { type: string }
+      responses:
+        "200":
+          description: Message sent
+        "409":
+          description: Connection not active
+  /v1/messages/start:
+    post:
+      summary: Start a new conversation by phone number
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          schema: { type: string }
+      responses:
+        "200":
+          description: Conversation started
+  /v1/messages/send-media:
+    post:
+      summary: Send a media message (multipart/form-data)
+      responses:
+        "200":
+          description: Media sent
+  /v1/media/{mediaId}:
+    get:
+      summary: Download authorized tenant media item
+      parameters:
+        - name: mediaId
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Binary media stream
+  /v1/contacts:
+    get:
+      summary: List tenant contacts
+      responses:
+        "200":
+          description: Contacts list
+  /v1/contacts/{id}:
+    patch:
+      summary: Update CRM-owned contact fields
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Contact updated
+  /v1/webhooks:
+    get:
+      summary: List tenant webhooks
+      responses:
+        "200":
+          description: Webhooks list
+    post:
+      summary: Register a webhook endpoint (signing secret returned once)
+      responses:
+        "201":
+          description: Webhook created
+  /v1/webhooks/{id}:
+    delete:
+      summary: Delete a webhook endpoint
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Deleted
+  /v1/webhooks/deliveries:
+    get:
+      summary: List webhook delivery attempts and dead-letter items
+      responses:
+        "200":
+          description: Deliveries list
+  /v1/api-keys:
+    get:
+      summary: List tenant API keys (prefixes only)
+      responses:
+        "200":
+          description: API keys list
+    post:
+      summary: Create a scoped API key (secret returned once)
+      responses:
+        "201":
+          description: API key created
+  /v1/api-keys/{id}/revoke:
+    post:
+      summary: Revoke an API key immediately
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Revoked
+  /v1/diagnostics:
+    get:
+      summary: Gateway readiness, stats, and sanitized audit logs
+      responses:
+        "200":
+          description: Diagnostics snapshot
+  /v1/tenants/retention:
+    post:
+      summary: Purge messages older than N days
+      responses:
+        "200":
+          description: Retention applied
+  /v1/tenants/export:
+    get:
+      summary: Export tenant metadata and conversations JSON
+      responses:
+        "200":
+          description: Export bundle
