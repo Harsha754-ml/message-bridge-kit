@@ -5,4 +5,4 @@
 
 ## Planned / Future Work
 - **PostgreSQL (`DB_PROFILE=postgres`):** Documented in `.env.example` and schema design, **not yet wired** to a live PostgreSQL driver.
-- **Baileys Sidecar:** For production licensing hygiene (`GPL-3.0` `libsignal`), run `provider-baileys` in an isolated sidecar process once decoupled.
+- **External Baileys Sidecar:** For licensing hygiene (`GPL-3.0` `libsignal`), run the extracted Baileys adapter as a separate OS process communicating with Core Gateway over `/adapter/v1` HTTP/RPC.

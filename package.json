@@ -13,7 +13,7 @@
     "dev:gateway": "npm run dev --workspace=apps/gateway",
     "dev:console": "npm run dev --workspace=apps/console",
     "build": "npm run build --workspace=packages/contracts && npm run build --workspace=packages/provider-meta && npm run build --workspace=packages/sdk-js && npm run build --workspace=packages/react && npm run build --workspace=apps/gateway && npm run build --workspace=apps/console",
-    "typecheck": "npm run typecheck --workspace=packages/contracts && npm run typecheck --workspace=packages/provider-meta && npm run typecheck --workspace=packages/sdk-js && npm run typecheck --workspace=packages/react && npm run typecheck --workspace=apps/gateway && npm run typecheck --workspace=apps/console",
+    "typecheck": "npm run build --workspace=packages/contracts && npm run build --workspace=packages/provider-meta && npm run typecheck --workspace=packages/contracts && npm run typecheck --workspace=packages/provider-meta && npm run typecheck --workspace=packages/sdk-js && npm run typecheck --workspace=packages/react && npm run typecheck --workspace=apps/gateway && npm run typecheck --workspace=apps/console",
     "lint": "npm run lint --workspace=apps/console",
     "format:check": "node scripts/format-check.mjs",
     "test": "npm run test --workspace=packages/contracts && npm run test --workspace=packages/sdk-js && npm run test --workspace=apps/gateway",

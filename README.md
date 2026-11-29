@@ -50,7 +50,7 @@
 | Tenant isolation, SHA-256 API keys, short-lived tokens | `Implemented and automated-tested` | [apps/gateway/src/security](apps/gateway/src/security/crypto.ts) |
 | HMAC-SHA256 webhooks, backoff & dead-lettering | `Implemented and automated-tested` | [webhookWorker.ts](apps/gateway/src/services/webhookWorker.ts) |
 | Interactive Demo Mode (`ten_demo`, in-memory) | `Implemented and automated-tested` | [demoStore.ts](apps/gateway/src/demo/demoStore.ts) |
-| Baileys AES-256-GCM auth & PN/LID mapping | `Implemented and automated-tested` | [packages/provider-baileys](packages/provider-baileys/src/index.ts) |
+| Baileys HTTP/RPC adapter client | `Implemented and automated-tested` | [remoteAdapterProvider.ts](apps/gateway/src/services/remoteAdapterProvider.ts) (external adapter not yet published) |
 | Baileys live QR pairing, messaging, media | `Implemented but requires live/manual verification` | See [docs/LIVE-TESTING-CHECKLIST.md](docs/LIVE-TESTING-CHECKLIST.md) |
 | Baileys protocol compatibility | `Experimental / provider-dependent` | Unofficial WhatsApp Web protocol |
 | Meta WhatsApp Cloud API adapter | `Planned / not implemented` | Returns `501 FEATURE_NOT_SUPPORTED` |

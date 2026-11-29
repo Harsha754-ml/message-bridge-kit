@@ -172,7 +172,7 @@ export class RemoteAdapterProvider implements MessagingProvider {
     } catch {
       throw new ProviderError(
         'PROVIDER_ERROR',
-        `Baileys sidecar adapter is unreachable at ${this.opts.baseUrl}. Start it with npm run dev:baileys.`,
+        `External Baileys HTTP/RPC adapter is unreachable at ${this.opts.baseUrl}. Start the standalone adapter process before connecting.`,
         503,
         true,
       );

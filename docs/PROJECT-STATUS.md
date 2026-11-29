@@ -11,7 +11,7 @@
 - `npm run test` — Passed (5/5 unit tests: `contracts`, `provider-baileys`, `sdk-js`, `gateway`)
 - `npm run test:integration` — Passed (1/1 integration suite: tenant isolation, scopes, revocation, Meta 501, SQLite persistence)
 - `npm run audit:security` — Passed (0 hardcoded private keys/tokens)
-- `npm run audit:licenses` — Scanned 604 lockfile entries; flagged `libsignal@6.0.0` (`GPL-3.0`) and `@img/sharp-*` (`LGPL-3.0-or-later`)
+- `npm run audit:licenses` — Core lockfile (`553` entries) has **0** `GPL-3.0` (`libsignal`) entries after extracting Baileys into an external sidecar; 14 optional `LGPL-3.0-or-later` `@img/sharp-*` entries remain disclosed.
 
 ## Capability Matrix
 
@@ -23,7 +23,7 @@
 | Scoped API keys (SHA-256) & short-lived tokens | Implemented and automated-tested | `apps/gateway/src/security` |
 | HMAC-SHA256 webhooks, backoff & dead-letter | Implemented and automated-tested | `webhookWorker.ts` + SDK verifier |
 | Authorized media upload/download & limits | Implemented and automated-tested | Tenant-scoped `/v1/media/:mediaId` |
-| Baileys AES-256-GCM auth & PN/LID mapping | Implemented and automated-tested | `packages/provider-baileys` (`6.7.24`) |
+| Baileys HTTP/RPC adapter client (`RemoteAdapterProvider`) | Implemented and automated-tested | External Baileys adapter extracted out of Core (not yet publicly published) |
 | Baileys live QR pairing, messaging, media | Implemented but requires live/manual verification | Not run without physical test phones |
 | Baileys protocol stability | Experimental / provider-dependent | Unofficial WhatsApp Web protocol |
 | Meta WhatsApp Cloud API adapter | Planned / not implemented | Returns `501 FEATURE_NOT_SUPPORTED` |
