@@ -13,7 +13,7 @@
     "test:integration": "node --test --import tsx tests/integration/**/*.test.ts"
   },
   "dependencies": {
-    "@fastify/cors": "^10.0.2",
+    "@fastify/cors": "^11.4.3",
     "@fastify/multipart": "^9.0.3",
     "@fastify/rate-limit": "^10.2.2",
     "@messagebridge/contracts": "*",
