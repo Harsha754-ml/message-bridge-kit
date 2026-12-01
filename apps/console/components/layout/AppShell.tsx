@@ -36,16 +36,20 @@ const NAV_ITEMS = [
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const queryClient = useQueryClient();
-  const { connections, gatewayReachable, demoMode, toggleDemoMode } = useConsole();
+  const { connections, gatewayReachable, demoMode, modeReady, toggleDemoMode } = useConsole();
   const { toast } = useToast();
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   const primary = connections[0];
 
   const handleResetDemo = async () => {
-    await api.resetDemoData();
-    queryClient.invalidateQueries();
-    toast('Demo data reset to initial state');
+    try {
+      await api.resetDemoData();
+      await queryClient.invalidateQueries();
+      toast('Demo data reset to initial state');
+    } catch (error) {
+      toast(error instanceof Error ? error.message : 'Could not reset demo data', 'error');
+    }
   };
 
   const navContent = (
@@ -124,6 +128,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <div className="border-t border-slate-200 p-4 space-y-2.5">
         <button
           type="button"
+          disabled={!modeReady}
           onClick={() => toggleDemoMode(!demoMode)}
           className={cn(
             'flex w-full items-center justify-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors',
@@ -161,6 +166,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <button
           type="button"
           aria-label="Open navigation"
+          aria-expanded={mobileNavOpen}
+          disabled={!modeReady}
           onClick={() => setMobileNavOpen(true)}
           className="rounded-md border border-slate-200 p-2 text-slate-700 hover:bg-slate-50"
         >

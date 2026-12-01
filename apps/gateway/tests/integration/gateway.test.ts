@@ -128,14 +128,14 @@ test('gateway integration: demo mode isolation, local-only send, and reset', asy
   config.mediaStorageDir = path.join(tmpDir, 'media');
   const adminKey = config.bootstrapAdminKey;
 
-  const { app, db, io, webhookWorker } = await buildGatewayServer();
+  const { app, db, repo, io, webhookWorker } = await buildGatewayServer();
 
   // Mint a scoped token for ten_demo
   const tokRes = await app.inject({
     method: 'POST',
     url: '/v1/tokens/scoped',
     headers: { Authorization: `Bearer ${adminKey}`, 'X-Tenant-Id': 'ten_demo' },
-    payload: { scopes: ['connections:read', 'connections:write', 'messages:read', 'messages:write'], ttlSeconds: 300 },
+    payload: { scopes: ['connections:read', 'connections:write', 'messages:read', 'messages:write', 'webhooks:manage'], ttlSeconds: 300 },
   });
   assert.equal(tokRes.statusCode, 200);
   const demoToken = tokRes.json().token as string;
@@ -156,6 +156,16 @@ test('gateway integration: demo mode isolation, local-only send, and reset', asy
   });
   assert.equal(demoConnect.statusCode, 403);
   assert.equal(demoConnect.json().error.code, 'DEMO_MODE_READONLY');
+
+  const registration = await app.inject({
+    method: 'POST',
+    url: '/v1/webhooks',
+    headers: { Authorization: `Bearer ${demoToken}` },
+    payload: { url: 'https://example.com/webhook', events: ['message.sent'] },
+  });
+  assert.equal(registration.statusCode, 403);
+  assert.equal(registration.json().error.code, 'DEMO_MODE_READONLY');
+  assert.deepEqual(repo.listWebhooks('ten_demo'), []);
 
   // Demo send works in-memory and resets cleanly
   const sendRes = await app.inject({

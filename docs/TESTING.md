@@ -2,7 +2,7 @@
 
 - `npm run test` — Unit tests for contracts, Baileys AES-256-GCM auth & LID mapping, SDK HMAC verification, and gateway security crypto.
 - `npm run test:integration` — Full Fastify `inject()` integration suite verifying tenant isolation, API key scopes/revocation, Meta `501 FEATURE_NOT_SUPPORTED`, and SQLite persistence across reopen.
-- `npm run test:e2e` — Playwright responsive UI verification at `1440x900` (desktop), `768x1024` (tablet), and `375x812` (mobile) with screenshots saved to `test-results/screenshots/`.
+- `npm run test:e2e` — Playwright responsive UI verification at `1440x900` (desktop), `768x1024` (tablet), and `375x812` (mobile) with screenshots saved to `test-results/`.
 
 ## Live Baileys Acceptance Run
 

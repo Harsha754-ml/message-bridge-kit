@@ -1,7 +1,7 @@
 # Getting Started
 
 ## Prerequisites
-- **Node.js >= 20** (tested on Node `24.12.0` with built-in `node:sqlite`)
+- **Node.js >= 22.13** (tested on Node `24.12.0` with built-in `node:sqlite`)
 - **npm** (included with Node.js)
 
 ## Local Setup (Windows PowerShell)

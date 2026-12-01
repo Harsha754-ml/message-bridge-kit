@@ -36,9 +36,9 @@ export function isDemoModeEnabled(): boolean {
 
 export function setDemoModeEnabled(enabled: boolean): void {
   if (typeof window === 'undefined') return;
-  cachedToken = null;
-  if (enabled) window.sessionStorage.setItem('mbk_demo_mode', '1');
-  else window.sessionStorage.removeItem('mbk_demo_mode');
+  const url = new URL(window.location.href);
+  url.searchParams.set('demo', enabled ? '1' : '0');
+  window.location.replace(url);
 }
 
 export async function getScopedToken(): Promise<string> {
