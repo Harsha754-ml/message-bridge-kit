@@ -582,6 +582,11 @@ export function registerV1Routes(
       '/v1/webhooks',
       { preHandler: requireScope('webhooks:manage') },
       async (req, reply) => {
+        if (req.auth!.tenantId === DEMO_TENANT_ID) {
+          return reply.code(403).send({
+            error: { code: 'DEMO_MODE_READONLY', message: 'Webhook configuration is read-only in Demo Mode' },
+          });
+        }
         const parsed = CreateWebhookSchema.safeParse(req.body);
         if (!parsed.success) {
           return reply.code(400).send({
@@ -612,6 +617,11 @@ export function registerV1Routes(
       '/v1/webhooks/:id',
       { preHandler: requireScope('webhooks:manage') },
       async (req, reply) => {
+        if (req.auth!.tenantId === DEMO_TENANT_ID) {
+          return reply.code(403).send({
+            error: { code: 'DEMO_MODE_READONLY', message: 'Webhook configuration is read-only in Demo Mode' },
+          });
+        }
         const id = (req.params as { id: string }).id;
         const deleted = repo.deleteWebhook(req.auth!.tenantId, id);
         if (!deleted) {

@@ -13,7 +13,8 @@ export default defineConfig({
   webServer: {
     command: 'npm run dev',
     url: 'http://127.0.0.1:3000',
-    reuseExistingServer: true,
+    reuseExistingServer: false,
+    env: { SQLITE_DB_PATH: ':memory:' },
     timeout: 120_000,
   },
   projects: [

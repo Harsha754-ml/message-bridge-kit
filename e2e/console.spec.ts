@@ -1,14 +1,6 @@
-import fs from 'node:fs';
-import path from 'node:path';
 import { expect, test } from '@playwright/test';
 
-const SCREENSHOT_DIR = path.resolve(process.cwd(), 'docs', 'assets');
-
 test.describe('MessageBridge Kit Console UI & Demo Mode', () => {
-  test.beforeAll(() => {
-    fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
-  });
-
   test('navigates demo mode flows and captures responsive screenshots without overflow', async ({
     page,
   }, testInfo) => {
@@ -18,7 +10,7 @@ test.describe('MessageBridge Kit Console UI & Demo Mode', () => {
     await page.goto('/?demo=1');
     await expect(page.getByRole('heading', { name: 'Overview' })).toBeVisible();
     await expect(page.getByText('DEMO DATA — no real provider connected')).toBeVisible();
-    await page.screenshot({ path: path.join(SCREENSHOT_DIR, `console-${project}-overview.png`) });
+    await page.screenshot({ path: testInfo.outputPath(`console-${project}-overview.png`) });
 
     // 2. Inbox in Demo Mode + local-only reply flow
     await page.goto('/inbox?demo=1');
@@ -28,7 +20,7 @@ test.describe('MessageBridge Kit Console UI & Demo Mode', () => {
       page.locator('section').getByText('Can we verify HMAC-SHA256 webhook signatures in FastAPI?'),
     ).toBeVisible();
     if (project === 'desktop') {
-      await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'console-desktop-inbox.png') });
+      await page.screenshot({ path: testInfo.outputPath('console-desktop-inbox.png') });
     }
 
     // Send a local demo reply and reset demo data
@@ -39,23 +31,42 @@ test.describe('MessageBridge Kit Console UI & Demo Mode', () => {
       page.locator('section').getByText('Verified in FastAPI with hmac.compare_digest!'),
     ).toBeVisible();
     await page.getByRole('button', { name: 'Reset Demo Data' }).click();
+    await expect(page.getByText('Demo data reset to initial state')).toBeVisible();
+    await expect(page.locator('section').getByText('Verified in FastAPI with hmac.compare_digest!')).toHaveCount(0);
 
     // 3. Connections & Webhooks
     await page.goto('/connections?demo=1');
     await expect(page.getByRole('heading', { name: 'Connections' })).toBeVisible();
     if (project === 'desktop') {
-      await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'console-desktop-connections.png') });
+      await page.screenshot({ path: testInfo.outputPath('console-desktop-connections.png') });
     }
 
     await page.goto('/webhooks?demo=1');
     await expect(page.getByRole('heading', { name: 'Webhooks' })).toBeVisible();
     if (project === 'desktop') {
-      await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'console-desktop-webhooks.png') });
+      await page.screenshot({ path: testInfo.outputPath('console-desktop-webhooks.png') });
     }
+
+    await expect(page.getByText('Demo endpoints and deliveries are read-only.')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Add Webhook' })).toHaveCount(0);
 
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
     );
     expect(overflow).toBe(false);
+
+    if (project !== 'desktop') {
+      await page.getByRole('button', { name: 'Open navigation' }).click();
+    }
+    await page.getByRole('button', { name: 'Exit Demo Mode' }).click();
+    await expect(page).toHaveURL(/demo=0/);
+    await expect(page.getByText('DEMO DATA — no real provider connected')).toHaveCount(0);
+
+    if (project !== 'desktop') {
+      await page.getByRole('button', { name: 'Open navigation' }).click();
+    }
+    await page.getByRole('button', { name: 'Try Demo Mode' }).click();
+    await expect(page).toHaveURL(/demo=1/);
+    await expect(page.getByText('DEMO DATA — no real provider connected')).toBeVisible();
   });
 });

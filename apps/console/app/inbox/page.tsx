@@ -137,9 +137,9 @@ function InboxContent() {
 
   useEffect(() => {
     if (selectedId && detailQuery.data && detailQuery.data.conversation.unreadCount > 0) {
-      api.markConversationRead(selectedId).then(() => {
-        queryClient.invalidateQueries({ queryKey: ['conversations'] });
-      });
+      void api.markConversationRead(selectedId)
+        .then(() => queryClient.invalidateQueries({ queryKey: ['conversations'] }))
+        .catch(() => undefined);
     }
   }, [selectedId, detailQuery.data, queryClient]);
 
@@ -296,7 +296,7 @@ function InboxContent() {
         <>
           <section
             className={cn(
-              'flex h-full flex-1 flex-col bg-slate-50',
+              'flex h-full min-w-0 flex-1 flex-col bg-slate-50',
               mobileShowContact ? 'hidden xl:flex' : 'flex',
             )}
           >
@@ -437,7 +437,7 @@ function InboxContent() {
                         ? 'Type a message...'
                         : 'Connect provider to reply'
                   }
-                  className="min-h-[40px] flex-1 resize-none rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none disabled:bg-slate-50"
+                  className="min-h-[40px] min-w-0 flex-1 resize-none rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none disabled:bg-slate-50"
                 />
                 <button
                   type="button"

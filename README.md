@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/node-%3E%3D20.0.0-0f172a?style=flat-square" alt="Node.js >= 20" />
+  <img src="https://img.shields.io/badge/node-%3E%3D22.13.0-0f172a?style=flat-square" alt="Node.js >= 22.13" />
   <img src="https://img.shields.io/badge/status-experimental-b45309?style=flat-square" alt="Experimental" />
   <img src="https://img.shields.io/badge/core%20license-0BSD-0f172a?style=flat-square" alt="Core License: 0BSD" />
 </p>

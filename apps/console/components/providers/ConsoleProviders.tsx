@@ -17,6 +17,7 @@ interface ConsoleContextValue {
   gatewayReachable: boolean;
   socketConnected: boolean;
   demoMode: boolean;
+  modeReady: boolean;
   toggleDemoMode: (enabled: boolean) => void;
   refreshConnections: () => void;
 }
@@ -26,6 +27,7 @@ const ConsoleContext = createContext<ConsoleContextValue>({
   gatewayReachable: true,
   socketConnected: false,
   demoMode: false,
+  modeReady: false,
   toggleDemoMode: () => undefined,
   refreshConnections: () => undefined,
 });
@@ -40,16 +42,15 @@ function RealtimeBridge({ children }: { children: React.ReactNode }) {
   const [gatewayReachable, setGatewayReachable] = useState(true);
   const [socketConnected, setSocketConnected] = useState(false);
   const [demoMode, setDemoMode] = useState(false);
+  const [modeReady, setModeReady] = useState(false);
 
   const toggleDemoMode = (enabled: boolean) => {
     setDemoModeEnabled(enabled);
-    setDemoMode(enabled);
-    queryClient.clear();
-    refreshConnections();
   };
 
   useEffect(() => {
     setDemoMode(isDemoModeEnabled());
+    setModeReady(true);
   }, []);
 
   const refreshConnections = () => {
@@ -166,9 +167,8 @@ function RealtimeBridge({ children }: { children: React.ReactNode }) {
   }, [queryClient]);
 
   const value = useMemo(
-    () => ({ connections, gatewayReachable, socketConnected, demoMode, toggleDemoMode, refreshConnections }),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [connections, gatewayReachable, socketConnected, demoMode],
+    () => ({ connections, gatewayReachable, socketConnected, demoMode, modeReady, toggleDemoMode, refreshConnections }),
+    [connections, gatewayReachable, socketConnected, demoMode, modeReady],
   );
 
   return <ConsoleContext.Provider value={value}>{children}</ConsoleContext.Provider>;

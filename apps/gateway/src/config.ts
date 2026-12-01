@@ -45,12 +45,20 @@ if (process.env.NODE_ENV === 'production') {
   }
 }
 
+const dbProfile = process.env.DB_PROFILE || 'sqlite';
+if (dbProfile !== 'sqlite') {
+  throw new Error(`Unsupported DB_PROFILE "${dbProfile}". Use sqlite.`);
+}
+
 export const config = {
   host: process.env.GATEWAY_HOST || '127.0.0.1',
   port: Number(process.env.GATEWAY_PORT || 4000),
   consoleOrigin: process.env.CONSOLE_ORIGIN || 'http://127.0.0.1:3000',
-  dbProfile: (process.env.DB_PROFILE === 'postgres' ? 'postgres' : 'sqlite') as 'sqlite' | 'postgres',
-  sqliteDbPath: resolveStoragePath(process.env.SQLITE_DB_PATH, './storage/db/messagebridge.sqlite'),
+  dbProfile: 'sqlite' as const,
+  sqliteDbPath:
+    process.env.SQLITE_DB_PATH === ':memory:'
+      ? ':memory:'
+      : resolveStoragePath(process.env.SQLITE_DB_PATH, './storage/db/messagebridge.sqlite'),
   authStorageDir: resolveStoragePath(process.env.AUTH_STORAGE_DIR, './storage/auth'),
   mediaStorageDir: resolveStoragePath(process.env.MEDIA_STORAGE_DIR, './storage/media'),
   maxMediaSizeBytes: Number(process.env.MAX_MEDIA_SIZE_MB || 16) * 1024 * 1024,

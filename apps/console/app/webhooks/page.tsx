@@ -5,10 +5,12 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Copy, Plus, Trash2 } from 'lucide-react';
 import { WEBHOOK_EVENT_TYPES, type WebhookEventType } from '@messagebridge/contracts';
 import { api } from '@/lib/api';
+import { useConsole } from '@/components/providers/ConsoleProviders';
 import { formatDateTime } from '@/lib/utils';
 
 export default function WebhooksPage() {
   const queryClient = useQueryClient();
+  const { demoMode } = useConsole();
   const [url, setUrl] = useState('');
   const [events, setEvents] = useState<WebhookEventType[]>([
     'message.received',
@@ -76,43 +78,47 @@ export default function WebhooksPage() {
         </div>
       )}
 
-      <section className="rounded-lg border border-slate-200 bg-white p-5 space-y-4">
-        <h2 className="text-sm font-semibold text-slate-900">Register Webhook Endpoint</h2>
-        <input
-          type="url"
-          value={url}
-          onChange={(e) => setUrl(e.target.value)}
-          placeholder="https://your-backend.example.com/webhooks/messagebridge"
-          className="w-full max-w-xl rounded-md border border-slate-300 px-3 py-1.5 text-sm"
-        />
-        <div className="flex flex-wrap gap-2">
-          {WEBHOOK_EVENT_TYPES.map((ev) => (
-            <label
-              key={ev}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs"
-            >
-              <input
-                type="checkbox"
-                checked={events.includes(ev)}
-                onChange={() => toggleEvent(ev)}
-              />
-              <span className="font-mono">{ev}</span>
-            </label>
-          ))}
-        </div>
-        {createMut.isError && (
-          <p className="text-xs text-rose-600">{(createMut.error as Error).message}</p>
-        )}
-        <button
-          type="button"
-          disabled={createMut.isPending || !url.trim() || events.length === 0}
-          onClick={() => createMut.mutate()}
-          className="inline-flex items-center gap-1.5 rounded-md bg-slate-900 px-4 py-2 text-xs font-medium text-white hover:bg-slate-800 disabled:opacity-50"
-        >
-          <Plus className="h-3.5 w-3.5" />
-          Add Webhook
-        </button>
-      </section>
+      {demoMode ? (
+        <p className="text-sm text-slate-600">Demo endpoints and deliveries are read-only.</p>
+      ) : (
+        <section className="rounded-lg border border-slate-200 bg-white p-5 space-y-4">
+          <h2 className="text-sm font-semibold text-slate-900">Register Webhook Endpoint</h2>
+          <input
+            type="url"
+            value={url}
+            onChange={(e) => setUrl(e.target.value)}
+            placeholder="https://your-backend.example.com/webhooks/messagebridge"
+            className="w-full max-w-xl rounded-md border border-slate-300 px-3 py-1.5 text-sm"
+          />
+          <div className="flex flex-wrap gap-2">
+            {WEBHOOK_EVENT_TYPES.map((ev) => (
+              <label
+                key={ev}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs"
+              >
+                <input
+                  type="checkbox"
+                  checked={events.includes(ev)}
+                  onChange={() => toggleEvent(ev)}
+                />
+                <span className="font-mono">{ev}</span>
+              </label>
+            ))}
+          </div>
+          {createMut.isError && (
+            <p className="text-xs text-rose-600">{(createMut.error as Error).message}</p>
+          )}
+          <button
+            type="button"
+            disabled={createMut.isPending || !url.trim() || events.length === 0}
+            onClick={() => createMut.mutate()}
+            className="inline-flex items-center gap-1.5 rounded-md bg-slate-900 px-4 py-2 text-xs font-medium text-white hover:bg-slate-800 disabled:opacity-50"
+          >
+            <Plus className="h-3.5 w-3.5" />
+            Add Webhook
+          </button>
+        </section>
+      )}
 
       <section className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
         <div className="border-b border-slate-200 px-4 py-3 text-sm font-semibold text-slate-900">
@@ -136,6 +142,7 @@ export default function WebhooksPage() {
                 <td className="px-4 py-3 text-right">
                   <button
                     type="button"
+                    disabled={demoMode || deleteMut.isPending}
                     onClick={() => deleteMut.mutate(wh.id)}
                     className="inline-flex items-center gap-1 text-xs font-medium text-rose-700 hover:underline"
                   >
